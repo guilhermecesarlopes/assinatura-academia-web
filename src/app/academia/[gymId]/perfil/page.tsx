@@ -1,6 +1,7 @@
 import { GymProfileSchema, ModalitiesResponseSchema } from '@assinatura-academia/contracts';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { GymPhotosManager } from '@/components/gym/GymPhotosManager';
 import { GymProfileForm } from '@/components/gym/GymProfileForm';
 import { PageTitle } from '@/components/layout/AppShell';
 import { Alert } from '@/components/ui/Alert';
@@ -41,13 +42,16 @@ export default async function GymProfilePage({ params }: { params: Promise<{ gym
         <Alert tone="error">{modalities.message}</Alert>
       ) : (
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+          <div className="space-y-6 lg:col-span-2">
             <Card title="Dados">
               <GymProfileForm
                 profile={profile.data}
                 modalities={modalities.data.items}
                 canEdit={gym.role !== 'receptionist'}
               />
+            </Card>
+            <Card title="Fotos">
+              <GymPhotosManager gymId={profile.data.id} photos={profile.data.photos} />
             </Card>
           </div>
           <Card title="Na plataforma">

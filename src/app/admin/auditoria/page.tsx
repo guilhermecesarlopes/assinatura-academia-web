@@ -15,6 +15,8 @@ export const metadata: Metadata = { title: 'Auditoria' };
 const ACTION_LABEL: Record<string, string> = {
   'gym.registered': 'Academia cadastrada',
   'gym.profile_updated': 'Perfil da academia alterado',
+  'gym.photo_added': 'Foto da academia adicionada',
+  'gym.photo_removed': 'Foto da academia removida',
   'gym.approve': 'Academia aprovada',
   'gym.reject': 'Cadastro recusado',
   'gym.suspend': 'Academia suspensa',
