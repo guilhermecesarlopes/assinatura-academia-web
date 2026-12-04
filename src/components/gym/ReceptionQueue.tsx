@@ -144,7 +144,7 @@ export function ReceptionQueue({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
           <span>
             {visible.length === 0
               ? 'Ninguém aguardando.'
@@ -166,7 +166,7 @@ export function ReceptionQueue({
       {notice ? <Alert tone={notice.tone}>{notice.text}</Alert> : null}
 
       {visible.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+        <div className="rounded-xl border border-dashed border-line bg-surface p-10 text-center text-sm text-fg-muted">
           Quando um atleta fizer check-in pelo app, ele aparece aqui. Atualiza sozinho.
         </div>
       ) : (
@@ -183,7 +183,7 @@ export function ReceptionQueue({
           ))}
         </ul>
       )}
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-fg-muted">
         Cada check-in fica {CHECKIN_WINDOW_MINUTES} minutos esperando a recepção. Depois disso ele
         expira sozinho e a vaga é liberada.
       </p>
@@ -228,12 +228,12 @@ function QueueCard({
 
   return (
     <li
-      className={`rounded-xl border bg-white p-4 shadow-sm ${
+      className={`rounded-xl border bg-surface p-4 shadow-sm ${
         urgent
-          ? 'border-red-300 ring-2 ring-red-200'
+          ? 'border-red-500/40 ring-2 ring-red-500/40'
           : isNew
             ? 'border-brand-300 ring-2 ring-brand-100'
-            : 'border-slate-200'
+            : 'border-line'
       }`}
     >
       <div className="flex items-start gap-3">
@@ -242,20 +242,20 @@ function QueueCard({
         ) : (
           <div
             aria-hidden="true"
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-lg font-semibold text-slate-500"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-raised text-lg font-semibold text-fg-muted"
           >
             {item.athlete.name.slice(0, 1).toUpperCase()}
           </div>
         )}
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">{item.athlete.name}</p>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-fg-muted">
             Plano {item.category.name} · a {item.distanceM} m
           </p>
         </div>
         <span
           className={`rounded-lg px-2 py-1 font-mono text-sm font-semibold tabular-nums ${
-            urgent ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-700'
+            urgent ? 'bg-red-500/15 text-red-300' : 'bg-raised text-fg-soft'
           }`}
           aria-label={`Tempo restante ${mmss(msLeft)}`}
         >
@@ -265,7 +265,7 @@ function QueueCard({
 
       {rejecting ? (
         <div className="mt-4 space-y-2">
-          <label className="block text-sm font-medium text-slate-700" htmlFor={`motivo-${item.id}`}>
+          <label className="block text-sm font-medium text-fg-soft" htmlFor={`motivo-${item.id}`}>
             Motivo da recusa
           </label>
           <input
@@ -274,9 +274,9 @@ function QueueCard({
             onChange={(e) => setReason(e.target.value)}
             maxLength={200}
             placeholder="Ex.: pessoa diferente da foto"
-            className="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="block w-full rounded-lg border border-line px-3 py-2 text-sm"
           />
-          {error ? <p className="text-sm text-red-600">{error}</p> : null}
+          {error ? <p className="text-sm text-red-300">{error}</p> : null}
           <div className="flex gap-2">
             <Button variant="danger" disabled={busy} onClick={submitReject} className="flex-1">
               Recusar

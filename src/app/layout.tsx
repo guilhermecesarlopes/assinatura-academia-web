@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Archivo, Manrope } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
@@ -23,11 +24,15 @@ export const metadata: Metadata = {
   robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: '#1d4ed8' };
+export const viewport: Viewport = { themeColor: '#0A0A0B', colorScheme: 'dark' };
+
+// Identidade Pulso: Archivo (títulos, largo) e Manrope (texto).
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' });
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${archivo.variable} ${manrope.variable}`}>
       <body className="min-h-screen">{children}</body>
     </html>
   );

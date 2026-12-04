@@ -94,15 +94,15 @@ export function GymReviewForm({
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       {allowed.length > 1 ? (
         <fieldset>
-          <legend className="mb-2 text-sm font-medium text-slate-700">Decisão</legend>
+          <legend className="mb-2 text-sm font-medium text-fg-soft">Decisão</legend>
           <div className="flex gap-2">
             {allowed.map((d) => (
               <label
                 key={d}
                 className={`cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium ring-1 ${
                   d === decision
-                    ? 'bg-brand-50 text-brand-700 ring-brand-500'
-                    : 'text-slate-700 ring-slate-300 hover:bg-slate-50'
+                    ? 'bg-brand-50 text-link ring-brand-500'
+                    : 'text-fg-soft ring-line hover:bg-raised'
                 }`}
               >
                 <input

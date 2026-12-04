@@ -19,10 +19,10 @@ export function Tabs({
           key={t.key}
           href={t.href}
           aria-current={t.key === current ? 'page' : undefined}
-          className={`rounded-full px-3 py-1 text-sm font-medium ${
+          className={`inline-flex h-10 items-center rounded-full px-4 text-sm ${
             t.key === current
-              ? 'bg-brand-600 text-white'
-              : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50'
+              ? 'bg-fg font-extrabold text-ink hover:text-ink'
+              : 'font-bold text-fg ring-1 ring-white/20 hover:bg-raised hover:text-fg'
           }`}
         >
           {t.label}

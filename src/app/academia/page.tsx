@@ -21,10 +21,10 @@ export default async function AcademiasPage() {
           <li key={g.id}>
             <Link
               href={`/academia/${g.id}`}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-3 hover:border-brand-500"
+              className="flex items-center justify-between rounded-xl border border-line bg-surface px-4 py-3 hover:border-brand-500"
             >
               <span className="font-medium">{g.name}</span>
-              <span className="text-sm text-slate-500">{ROLE_LABEL[g.role]}</span>
+              <span className="text-sm text-fg-muted">{ROLE_LABEL[g.role]}</span>
             </Link>
           </li>
         ))}

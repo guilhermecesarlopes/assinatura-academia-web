@@ -25,8 +25,8 @@ export const metadata: Metadata = { title: 'Atleta' };
 function Item({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</dt>
-      <dd className="mt-0.5 text-sm text-slate-900">{children}</dd>
+      <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">{label}</dt>
+      <dd className="mt-0.5 text-sm text-fg">{children}</dd>
     </div>
   );
 }
@@ -46,7 +46,7 @@ export default async function AdminAthleteDetail({
   return (
     <>
       <p className="mb-2 text-sm">
-        <Link href="/admin/atletas" className="text-brand-700 hover:underline">
+        <Link href="/admin/atletas" className="text-link hover:underline">
           ← Atletas
         </Link>
       </p>
@@ -84,21 +84,21 @@ export default async function AdminAthleteDetail({
                     ) : null}
                   </dl>
                 ) : (
-                  <p className="text-sm text-slate-500">Nunca assinou um plano.</p>
+                  <p className="text-sm text-fg-muted">Nunca assinou um plano.</p>
                 )}
               </Card>
 
               <Card title="Check-ins avulsos válidos">
                 {res.data.credits.length === 0 ? (
-                  <p className="text-sm text-slate-500">Nenhum crédito disponível.</p>
+                  <p className="text-sm text-fg-muted">Nenhum crédito disponível.</p>
                 ) : (
-                  <ul className="divide-y divide-slate-100 text-sm">
+                  <ul className="divide-y divide-line text-sm">
                     {res.data.credits.map((c) => (
                       <li key={c.id} className="flex justify-between py-2">
                         <span>
                           {c.category.name}: {c.remaining} de {c.total}
                         </span>
-                        <span className="text-slate-500">vence em {formatDate(c.expiresAt)}</span>
+                        <span className="text-fg-muted">vence em {formatDate(c.expiresAt)}</span>
                       </li>
                     ))}
                   </ul>
@@ -106,23 +106,23 @@ export default async function AdminAthleteDetail({
               </Card>
 
               <section>
-                <h2 className="mb-2 text-base font-semibold text-slate-900">Últimos check-ins</h2>
+                <h2 className="mb-2 text-base font-semibold text-fg">Últimos check-ins</h2>
                 {res.data.recentCheckins.length === 0 ? (
                   <Alert>Nenhum check-in ainda.</Alert>
                 ) : (
                   <Table head={['Quando', 'Academia', 'Origem', 'Status']}>
                     {res.data.recentCheckins.map((c) => (
                       <tr key={c.id}>
-                        <Td className="text-slate-600">{formatDateTime(c.createdAt)}</Td>
+                        <Td className="text-fg-muted">{formatDateTime(c.createdAt)}</Td>
                         <Td>
                           <Link
                             href={`/admin/academias/${c.gym.id}`}
-                            className="text-brand-700 hover:underline"
+                            className="text-link hover:underline"
                           >
                             {c.gym.name}
                           </Link>
                         </Td>
-                        <Td className="text-slate-600">
+                        <Td className="text-fg-muted">
                           {c.source === 'subscription' ? 'Plano' : 'Avulso'}
                         </Td>
                         <Td>{CHECKIN_STATUS_LABEL[c.status]}</Td>
@@ -133,18 +133,16 @@ export default async function AdminAthleteDetail({
               </section>
 
               <section>
-                <h2 className="mb-2 text-base font-semibold text-slate-900">Últimos pagamentos</h2>
+                <h2 className="mb-2 text-base font-semibold text-fg">Últimos pagamentos</h2>
                 {res.data.recentPayments.length === 0 ? (
                   <Alert>Nenhum pagamento ainda.</Alert>
                 ) : (
                   <Table head={['Data', 'Tipo', 'Forma', 'Valor', 'Status']}>
                     {res.data.recentPayments.map((p) => (
                       <tr key={p.id}>
-                        <Td className="text-slate-600">
-                          {formatDateTime(p.paidAt ?? p.createdAt)}
-                        </Td>
+                        <Td className="text-fg-muted">{formatDateTime(p.paidAt ?? p.createdAt)}</Td>
                         <Td>{PAYMENT_KIND_LABEL[p.kind]}</Td>
-                        <Td className="text-slate-600">{paymentMethodLabel(p.method)}</Td>
+                        <Td className="text-fg-muted">{paymentMethodLabel(p.method)}</Td>
                         <Td>{formatCents(p.amountCents)}</Td>
                         <Td>{PAYMENT_STATUS_LABEL[p.status]}</Td>
                       </tr>
@@ -161,7 +159,7 @@ export default async function AdminAthleteDetail({
               <p className="text-sm">
                 <Link
                   href={`/admin/auditoria?entityId=${res.data.id}`}
-                  className="text-brand-700 hover:underline"
+                  className="text-link hover:underline"
                 >
                   Ver histórico na auditoria →
                 </Link>

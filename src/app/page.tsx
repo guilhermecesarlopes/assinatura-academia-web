@@ -55,13 +55,13 @@ const FAQ = [
 function PlanCard({ plan, categories }: { plan: Plan; categories: readonly Category[] }) {
   const included = categories.filter((c) => canAccessCategory(plan.category.rank, c.rank));
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="flex flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm">
       <h3 className="text-lg font-semibold">{plan.name}</h3>
       <p className="mt-3">
         <span className="text-3xl font-bold tabular-nums">{formatCents(plan.priceCents)}</span>
-        <span className="text-slate-500">{INTERVAL_LABEL[plan.interval]}</span>
+        <span className="text-fg-muted">{INTERVAL_LABEL[plan.interval]}</span>
       </p>
-      <ul className="mt-4 space-y-1 text-sm text-slate-700">
+      <ul className="mt-4 space-y-1 text-sm text-fg-soft">
         <li>✓ Academias {included.map((c) => c.name).join(', ')}</li>
         <li>✓ 1 check-in por dia</li>
         <li>✓ Cancele quando quiser</li>
@@ -108,22 +108,22 @@ export default async function Home() {
         // JSON gerado aqui mesmo, sem entrada de usuário; "<" escapado por segurança.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
-      <header className="border-b border-slate-200 bg-white">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <Link href="/" className="text-lg font-bold tracking-tight">
             {SITE_NAME}
           </Link>
           <nav aria-label="Principal" className="flex items-center gap-4 text-sm">
-            <a href="#planos" className="hidden text-slate-700 hover:text-slate-900 sm:inline">
+            <a href="#planos" className="hidden text-fg-soft hover:text-fg sm:inline">
               Planos
             </a>
             <Link
               href="/cadastre-sua-academia"
-              className="hidden text-slate-700 hover:text-slate-900 sm:inline"
+              className="hidden text-fg-soft hover:text-fg sm:inline"
             >
               Para academias
             </Link>
-            <Link href="/entrar" className="font-medium text-brand-700 hover:underline">
+            <Link href="/entrar" className="font-medium text-link hover:underline">
               Entrar
             </Link>
           </nav>
@@ -131,30 +131,30 @@ export default async function Home() {
       </header>
 
       <main>
-        <section className="bg-gradient-to-b from-white to-brand-50">
+        <section className="bg-gradient-to-b from-surface to-brand-50">
           <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:py-28">
             <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
-              Uma assinatura, <span className="text-brand-600">várias academias</span>.
+              Uma assinatura, <span className="text-link">várias academias</span>.
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600">
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-fg-muted">
               Treine perto de casa, do trabalho ou de onde estiver. Escolha o plano, ache uma
               academia parceira no mapa e faça check-in pelo app.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#planos"
-                className="rounded-lg bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-700"
+                className="rounded-full bg-brand-600 px-6 py-3 font-medium text-white hover:bg-brand-700"
               >
                 Ver planos
               </a>
               <Link
                 href="/cadastre-sua-academia"
-                className="rounded-lg bg-white px-6 py-3 font-medium text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50"
+                className="rounded-lg bg-surface px-6 py-3 font-medium text-fg ring-1 ring-line hover:bg-raised"
               >
                 Tenho uma academia
               </Link>
             </div>
-            <p className="mt-6 text-sm text-slate-500">App para Android e iPhone em breve.</p>
+            <p className="mt-6 text-sm text-fg-muted">App para Android e iPhone em breve.</p>
           </div>
         </section>
 
@@ -164,23 +164,23 @@ export default async function Home() {
           </h2>
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+              <li key={s.title} className="rounded-2xl border border-line bg-surface p-6">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 font-semibold text-white">
                   {i + 1}
                 </span>
                 <h3 className="mt-4 font-semibold">{s.title}</h3>
-                <p className="mt-1 text-sm text-slate-600">{s.text}</p>
+                <p className="mt-1 text-sm text-fg-muted">{s.text}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section id="planos" aria-labelledby="planos-titulo" className="bg-white">
+        <section id="planos" aria-labelledby="planos-titulo" className="bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-16">
             <h2 id="planos-titulo" className="text-center text-3xl font-bold tracking-tight">
               Planos
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-slate-600">
+            <p className="mx-auto mt-3 max-w-2xl text-center text-fg-muted">
               Cada plano libera as academias da sua categoria e das categorias abaixo.
             </p>
             {planList.length > 0 ? (
@@ -190,12 +190,12 @@ export default async function Home() {
                 ))}
               </div>
             ) : (
-              <p className="mt-10 text-center text-slate-500">
+              <p className="mt-10 text-center text-fg-muted">
                 Os planos aparecem aqui em instantes. Tente recarregar a página.
               </p>
             )}
             {cheapestSingle !== null ? (
-              <p className="mt-8 text-center text-sm text-slate-600">
+              <p className="mt-8 text-center text-sm text-fg-muted">
                 Prefere sem assinatura? Check-in avulso a partir de{' '}
                 <strong>{formatCents(cheapestSingle)}</strong>.
               </p>
@@ -204,12 +204,12 @@ export default async function Home() {
         </section>
 
         <section aria-labelledby="academias" className="mx-auto max-w-6xl px-4 py-16">
-          <div className="grid items-center gap-8 rounded-3xl bg-slate-900 p-8 text-white sm:p-12 md:grid-cols-2">
+          <div className="grid items-center gap-8 rounded-3xl bg-raised p-8 text-white sm:p-12 md:grid-cols-2">
             <div>
               <h2 id="academias" className="text-3xl font-bold tracking-tight">
                 Tem uma academia?
               </h2>
-              <p className="mt-3 text-slate-300">
+              <p className="mt-3 text-fg-faint">
                 Ocupe os horários vazios com alunos da plataforma. Você define quantas pessoas
                 recebe por hora e ganha um valor fixo por check-in confirmado, pago direto na sua
                 conta.
@@ -218,11 +218,11 @@ export default async function Home() {
             <div className="md:text-right">
               <Link
                 href="/cadastre-sua-academia"
-                className="inline-flex rounded-lg bg-white px-6 py-3 font-medium text-slate-900 hover:bg-slate-100"
+                className="inline-flex rounded-lg bg-surface px-6 py-3 font-medium text-fg hover:bg-raised"
               >
                 Cadastrar minha academia
               </Link>
-              <p className="mt-2 text-sm text-slate-400">Cadastro gratuito, sem mensalidade.</p>
+              <p className="mt-2 text-sm text-fg-faint">Cadastro gratuito, sem mensalidade.</p>
             </div>
           </div>
         </section>
@@ -231,37 +231,37 @@ export default async function Home() {
           <h2 id="duvidas" className="text-center text-3xl font-bold tracking-tight">
             Dúvidas frequentes
           </h2>
-          <div className="mt-8 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+          <div className="mt-8 divide-y divide-line rounded-2xl border border-line bg-surface">
             {FAQ.map((f) => (
               <details key={f.q} className="group p-5">
                 <summary className="cursor-pointer list-none font-medium marker:hidden">
                   <span className="flex items-center justify-between gap-4">
                     {f.q}
-                    <span className="text-slate-400 transition-transform group-open:rotate-45">
+                    <span className="text-fg-faint transition-transform group-open:rotate-45">
                       +
                     </span>
                   </span>
                 </summary>
-                <p className="mt-2 text-sm text-slate-600">{f.a}</p>
+                <p className="mt-2 text-sm text-fg-muted">{f.a}</p>
               </details>
             ))}
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm text-slate-500">
+      <footer className="border-t border-line bg-surface">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-sm text-fg-muted">
           <p>
             © {new Date().getFullYear()} {SITE_NAME}
           </p>
           <nav aria-label="Rodapé" className="flex gap-4">
-            <Link href="/cadastre-sua-academia" className="hover:text-slate-700">
+            <Link href="/cadastre-sua-academia" className="hover:text-fg-soft">
               Para academias
             </Link>
-            <Link href="/entrar" className="hover:text-slate-700">
+            <Link href="/entrar" className="hover:text-fg-soft">
               Entrar
             </Link>
-            <Link href="/criar-conta" className="hover:text-slate-700">
+            <Link href="/criar-conta" className="hover:text-fg-soft">
               Criar conta
             </Link>
           </nav>

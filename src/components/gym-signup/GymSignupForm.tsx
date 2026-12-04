@@ -204,7 +204,7 @@ export function GymSignupForm({
           </Alert>
           <Link
             href={`/academia/${done.id}`}
-            className="inline-flex rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+            className="inline-flex rounded-full bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
           >
             Ir para o painel da academia
           </Link>
@@ -305,7 +305,7 @@ export function GymSignupForm({
             </Button>
             {parseCoords(f.coords) ? (
               <a
-                className="self-center text-brand-700 hover:underline"
+                className="self-center text-link hover:underline"
                 target="_blank"
                 rel="noreferrer noopener"
                 href={`https://www.openstreetmap.org/?mlat=${parseCoords(f.coords)?.latitude}&mlon=${parseCoords(f.coords)?.longitude}#map=18/${parseCoords(f.coords)?.latitude}/${parseCoords(f.coords)?.longitude}`}
@@ -353,11 +353,11 @@ export function GymSignupForm({
               hint="Distância máxima da entrada."
             />
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-fg-muted">
             A categoria final é definida na análise, conforme estrutura e preço da academia.
           </p>
           <fieldset>
-            <legend className="mb-2 text-sm font-medium text-slate-700">Modalidades</legend>
+            <legend className="mb-2 text-sm font-medium text-fg-soft">Modalidades</legend>
             <div className="flex flex-wrap gap-2">
               {modalities.map((m) => {
                 const checked = modalityIds.includes(m.id);
@@ -366,8 +366,8 @@ export function GymSignupForm({
                     key={m.id}
                     className={`cursor-pointer rounded-full px-3 py-1 text-sm ring-1 ${
                       checked
-                        ? 'bg-brand-50 text-brand-700 ring-brand-500'
-                        : 'text-slate-700 ring-slate-300 hover:bg-slate-50'
+                        ? 'bg-brand-50 text-link ring-brand-500'
+                        : 'text-fg-soft ring-line hover:bg-raised'
                     }`}
                   >
                     <input
@@ -386,7 +386,7 @@ export function GymSignupForm({
               })}
             </div>
             {errors['modalityIds'] ? (
-              <p className="mt-1 text-sm text-red-600">Escolha pelo menos uma modalidade.</p>
+              <p className="mt-1 text-sm text-red-300">Escolha pelo menos uma modalidade.</p>
             ) : null}
           </fieldset>
         </div>
@@ -448,7 +448,7 @@ export function GymSignupForm({
             required
           />
         </div>
-        <p className="text-xs text-slate-500 sm:col-span-2">
+        <p className="text-xs text-fg-muted sm:col-span-2">
           Os dados bancários só são vistos pela equipe financeira da plataforma, para pagar os
           repasses.
         </p>

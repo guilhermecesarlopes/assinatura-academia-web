@@ -49,13 +49,13 @@ export function PlanRow({ plan }: { plan: AdminPlan }) {
   }
 
   return (
-    <tr className={plan.active ? '' : 'text-slate-500'}>
+    <tr className={plan.active ? '' : 'text-fg-muted'}>
       <td className="px-4 py-3">
         {renaming ? (
           <form onSubmit={onRename} className="flex flex-wrap items-center gap-2" noValidate>
             <input
               aria-label="Nome do plano"
-              className="min-w-40 flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm"
+              className="min-w-40 flex-1 rounded-lg border border-line bg-surface px-2 py-1 text-sm"
               value={name}
               maxLength={60}
               onChange={(e) => setName(e.target.value)}
@@ -77,10 +77,10 @@ export function PlanRow({ plan }: { plan: AdminPlan }) {
             </Button>
           </form>
         ) : (
-          <span className="font-medium text-slate-900">{plan.name}</span>
+          <span className="font-medium text-fg">{plan.name}</span>
         )}
         {error ? (
-          <p role="alert" className="mt-1 text-sm text-red-600">
+          <p role="alert" className="mt-1 text-sm text-red-300">
             {error}
           </p>
         ) : null}

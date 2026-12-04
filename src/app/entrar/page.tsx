@@ -22,7 +22,7 @@ export default async function EntrarPage({
           Ainda não tem conta?{' '}
           <Link
             href={`/criar-conta?para=${encodeURIComponent(next)}`}
-            className="font-medium text-brand-700"
+            className="font-medium text-link"
           >
             Criar conta
           </Link>

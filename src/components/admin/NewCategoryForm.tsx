@@ -61,7 +61,7 @@ export function NewCategoryForm({ nextRank }: { nextRank: number }) {
 
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
-      <p className="text-sm text-slate-600">
+      <p className="text-sm text-fg-muted">
         Entra como nível {nextRank}, acima das atuais: quem assinar um plano dela acessa todas as
         categorias abaixo.
       </p>

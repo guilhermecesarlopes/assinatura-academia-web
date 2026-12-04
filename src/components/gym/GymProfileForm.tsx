@@ -115,7 +115,7 @@ export function GymProfileForm({
         hint="Distância máxima da academia para o atleta conseguir fazer check-in pelo app."
       />
       <fieldset disabled={!canEdit}>
-        <legend className="mb-2 text-sm font-medium text-slate-700">Modalidades</legend>
+        <legend className="mb-2 text-sm font-medium text-fg-soft">Modalidades</legend>
         <div className="flex flex-wrap gap-2">
           {modalities.map((m) => {
             const checked = modalityIds.includes(m.id);
@@ -124,8 +124,8 @@ export function GymProfileForm({
                 key={m.id}
                 className={`cursor-pointer rounded-full px-3 py-1 text-sm ring-1 ${
                   checked
-                    ? 'bg-brand-50 text-brand-700 ring-brand-500'
-                    : 'text-slate-700 ring-slate-300 hover:bg-slate-50'
+                    ? 'bg-brand-50 text-link ring-brand-500'
+                    : 'text-fg-soft ring-line hover:bg-raised'
                 }`}
               >
                 <input
@@ -144,9 +144,9 @@ export function GymProfileForm({
           })}
         </div>
         {errors.modalityIds ? (
-          <p className="mt-1 text-sm text-red-600">{errors.modalityIds}</p>
+          <p className="mt-1 text-sm text-red-300">{errors.modalityIds}</p>
         ) : (
-          <p className="mt-1 text-xs text-slate-500">O atleta filtra o mapa por modalidade.</p>
+          <p className="mt-1 text-xs text-fg-muted">O atleta filtra o mapa por modalidade.</p>
         )}
       </fieldset>
       {errors.form ? <Alert tone="error">{errors.form}</Alert> : null}

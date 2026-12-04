@@ -25,7 +25,7 @@ const toDraft = (rules: readonly CapacityRule[]): DraftRule[] =>
   rules.map((r) => ({ ...r, capacity: String(r.capacity) }));
 
 const inputClass =
-  'block w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm disabled:bg-slate-50';
+  'block w-full rounded-lg border border-line bg-surface px-2 py-1.5 text-sm disabled:bg-raised';
 
 export function CapacityEditor({
   gymId,
@@ -59,7 +59,7 @@ export function CapacityEditor({
         }}
       />
       <Card title="Faixas por dia da semana">
-        <p className="mb-4 text-sm text-slate-600">
+        <p className="mb-4 text-sm text-fg-muted">
           Horário sem faixa usa a capacidade padrão. Faixa com capacidade 0 fecha o horário para a
           plataforma. Horários no fuso da academia ({data.timezone}).
         </p>
@@ -204,18 +204,18 @@ function DayEditor({
   }
 
   return (
-    <section className="rounded-lg border border-slate-200 p-4">
+    <section className="rounded-lg border border-line p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-medium">{WEEKDAYS[weekday]}</h3>
         {draft.length === 0 ? (
-          <span className="text-sm text-slate-500">
+          <span className="text-sm text-fg-muted">
             Dia todo com o padrão ({defaultCapacity}/hora)
           </span>
         ) : null}
       </div>
       {draft.length > 0 ? (
         <div className="space-y-2">
-          <div className="grid grid-cols-[1fr_1fr_1fr_auto] gap-2 text-xs font-medium text-slate-500">
+          <div className="grid grid-cols-[1fr_1fr_1fr_auto] gap-2 text-xs font-medium text-fg-muted">
             <span>Início</span>
             <span>Fim</span>
             <span>Pessoas/hora</span>

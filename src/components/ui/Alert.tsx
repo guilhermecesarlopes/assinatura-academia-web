@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 
 const TONES = {
-  error: 'border-red-200 bg-red-50 text-red-800',
-  info: 'border-brand-100 bg-brand-50 text-brand-700',
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  warning: 'border-amber-200 bg-amber-50 text-amber-800',
+  error: 'border-red-500/40 bg-red-500/15 text-red-300',
+  info: 'border-brand-100 bg-brand-50 text-link',
+  success: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+  warning: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
 } as const;
 
 export function Alert({

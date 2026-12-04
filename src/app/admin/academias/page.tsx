@@ -68,23 +68,23 @@ export default async function AdminGyms({
       ) : (
         <Table head={['Academia', 'Cidade', 'Categoria', 'Status', 'Cadastro']}>
           {res.data.items.map((gym) => (
-            <tr key={gym.id} className="hover:bg-slate-50">
+            <tr key={gym.id} className="hover:bg-raised">
               <Td>
                 <Link
                   href={`/admin/academias/${gym.id}`}
-                  className="font-medium text-brand-700 hover:underline"
+                  className="font-medium text-link hover:underline"
                 >
                   {gym.name}
                 </Link>
               </Td>
-              <Td className="text-slate-600">
+              <Td className="text-fg-muted">
                 {gym.city}/{gym.state}
               </Td>
-              <Td className="text-slate-600">{gym.category.name}</Td>
+              <Td className="text-fg-muted">{gym.category.name}</Td>
               <Td>
                 <GymStatusBadge status={gym.status} />
               </Td>
-              <Td className="text-slate-600">{formatDate(gym.createdAt)}</Td>
+              <Td className="text-fg-muted">{formatDate(gym.createdAt)}</Td>
             </tr>
           ))}
         </Table>

@@ -1,13 +1,55 @@
 @import 'tailwindcss';
 
+/* Identidade "Pulso" (artifact "Identidade e telas do MVP"): Preto Noite, Grafite e Vermelho
+   Pulso. Painéis escuros, vermelho só na ação principal e no que pede atenção. */
 @theme {
-  --color-brand-50: #eef6ff;
-  --color-brand-100: #d9eaff;
-  --color-brand-500: #2563eb;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0a0a0b; /* Preto Noite: fundo */
+  --color-surface: #141416; /* cartões */
+  --color-raised: #1c1c1f; /* Grafite: campos, item ativo, linha em destaque */
+  --color-line: #2e2e33;
+  --color-fg: #ffffff;
+  --color-fg-soft: #d4d4d8;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-faint: #71717a;
+  --color-link: #ff5a61;
+
+  --color-brand-50: rgb(214 31 38 / 0.14);
+  --color-brand-100: rgb(214 31 38 / 0.24);
+  --color-brand-300: #ff8a8f;
+  --color-brand-500: #ff3b44;
+  --color-brand-600: #d61f26; /* Vermelho Pulso */
+  --color-brand-700: #b3151b;
+
+  --color-cat-bronze: #c2763e;
+  --color-cat-prata: #c9cdd4;
+  --color-cat-ouro: #e8b931;
 }
 
-body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink font-sans text-fg antialiased;
+  }
+  a {
+    @apply text-link;
+  }
+  a:hover {
+    color: #ff8a8f;
+  }
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+}
+
+/* Títulos de página na fonte de display, largos e em caixa alta, como nos mockups. */
+.font-display {
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
 }

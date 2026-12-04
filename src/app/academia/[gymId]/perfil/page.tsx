@@ -15,8 +15,8 @@ export const metadata: Metadata = { title: 'Perfil da academia' };
 function Item({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</dt>
-      <dd className="mt-0.5 text-sm text-slate-900">{children}</dd>
+      <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">{label}</dt>
+      <dd className="mt-0.5 text-sm text-fg">{children}</dd>
     </div>
   );
 }
@@ -64,7 +64,7 @@ export default async function GymProfilePage({ params }: { params: Promise<{ gym
                 {profile.data.city}/{profile.data.state} · CEP {formatCep(profile.data.postalCode)}
               </Item>
             </dl>
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-fg-muted">
               Categoria, endereço e localização no mapa são definidos com a plataforma. Para mudar,
               fale com o suporte.
             </p>

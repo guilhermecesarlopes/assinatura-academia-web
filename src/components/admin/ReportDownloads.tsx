@@ -23,7 +23,7 @@ const REPORTS = [
 ] as const;
 
 const LINK =
-  'inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700';
+  'inline-flex items-center justify-center rounded-full bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700';
 
 export function ReportDownloads({
   defaultFrom,
@@ -55,7 +55,7 @@ export function ReportDownloads({
       <div className="grid gap-6 md:grid-cols-2">
         {REPORTS.map((r) => (
           <Card key={r.path} title={r.title}>
-            <p className="mb-4 text-sm text-slate-600">{r.description}</p>
+            <p className="mb-4 text-sm text-fg-muted">{r.description}</p>
             {query ? (
               <a href={apiDownloadUrl(`${r.path}?${query}`)} download className={LINK}>
                 Baixar CSV
@@ -68,7 +68,7 @@ export function ReportDownloads({
           </Card>
         ))}
       </div>
-      <p className="text-sm text-slate-500">
+      <p className="text-sm text-fg-muted">
         Arquivos separados por ponto e vírgula, com vírgula decimal: abrem direto no Excel. Datas no
         horário de Brasília. Sem dados pessoais de atletas.
       </p>

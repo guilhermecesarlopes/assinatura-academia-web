@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { LogoutButton } from '@/components/auth/LogoutButton';
+import { Logo } from '@/components/ui/Logo';
 import type { NavItem } from './NavLink';
 import { NavLink } from './NavLink';
 
-// Estrutura dos painéis (admin e academia): menu lateral, topo com usuário e conteúdo.
+// Estrutura dos painéis (admin e academia) na identidade Pulso: menu lateral escuro com a marca,
+// topo com o usuário e o conteúdo.
 export function AppShell({
   area,
   title,
@@ -18,44 +20,49 @@ export function AppShell({
   nav: readonly NavItem[];
   children: ReactNode;
 }) {
+  const brand = (
+    <Link href="/conta" className="flex items-center gap-2.5 px-2 pb-5 text-fg hover:text-fg">
+      <Logo size={30} />
+      <span className="min-w-0">
+        <span className="block font-display text-[15px] font-black uppercase">{area}</span>
+        <span className="block truncate text-sm text-fg-muted">{title}</span>
+      </span>
+    </Link>
+  );
   return (
-    <div className="flex min-h-screen">
-      <aside className="hidden w-64 shrink-0 border-r border-slate-200 bg-white md:block">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <Link
-            href="/conta"
-            className="text-xs font-semibold uppercase tracking-wide text-brand-700"
-          >
-            {area}
-          </Link>
-          <p className="truncate font-semibold">{title}</p>
-        </div>
-        <nav aria-label="Menu" className="space-y-1 p-3">
+    <div className="flex min-h-screen bg-ink">
+      <aside className="hidden w-[260px] shrink-0 border-r border-white/10 px-4 py-6 md:block">
+        {brand}
+        <nav aria-label="Menu" className="flex flex-col gap-1.5">
           {nav.map((item) => (
             <NavLink key={item.href} item={item} />
           ))}
         </nav>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3">
-          <details className="md:hidden">
-            <summary className="cursor-pointer text-sm font-medium">Menu</summary>
-            <nav
-              aria-label="Menu"
-              className="absolute z-10 mt-2 w-64 space-y-1 rounded-lg border border-slate-200 bg-white p-3 shadow-lg"
-            >
-              {nav.map((item) => (
-                <NavLink key={item.href} item={item} />
-              ))}
-            </nav>
+        <header className="flex items-center justify-between gap-4 border-b border-white/10 px-6 py-3 md:px-8">
+          <details className="relative md:hidden">
+            <summary className="cursor-pointer list-none rounded-full px-4 py-2 text-sm font-bold ring-1 ring-white/20">
+              Menu
+            </summary>
+            <div className="absolute z-10 mt-2 w-72 rounded-3xl border border-white/10 bg-surface p-4 shadow-2xl">
+              {brand}
+              <nav aria-label="Menu" className="flex flex-col gap-1.5">
+                {nav.map((item) => (
+                  <NavLink key={item.href} item={item} />
+                ))}
+              </nav>
+            </div>
           </details>
-          <span className="hidden text-sm text-slate-500 md:block">{title}</span>
+          <span className="hidden text-sm font-bold text-fg-muted md:block">{title}</span>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-slate-600">{userName}</span>
+            <span className="text-sm text-fg-soft">{userName}</span>
             <LogoutButton />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-6">{children}</main>
+        <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-6 px-6 pt-7 pb-10 md:px-8">
+          {children}
+        </main>
       </div>
     </div>
   );
@@ -69,9 +76,9 @@ export function PageTitle({
   description?: string;
 }) {
   return (
-    <div>
-      <h1 className="text-2xl font-semibold tracking-tight">{children}</h1>
-      {description ? <p className="mt-1 text-slate-600">{description}</p> : null}
+    <div className="space-y-1">
+      <h1 className="font-display text-[28px] leading-tight font-black uppercase">{children}</h1>
+      {description ? <p className="text-[15px] text-fg-muted">{description}</p> : null}
     </div>
   );
 }

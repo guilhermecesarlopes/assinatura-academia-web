@@ -96,17 +96,14 @@ export function GymPhotosManager({
   return (
     <div className="space-y-4">
       {photos.length === 0 ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-fg-muted">
           Nenhuma foto ainda. Comece pela <strong>fachada</strong>: ela é obrigatória para a
           aprovação e é a foto que o atleta vê no mapa do app.
         </p>
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {photos.map((photo, i) => (
-            <li
-              key={photo.id}
-              className="relative overflow-hidden rounded-lg border border-slate-200"
-            >
+            <li key={photo.id} className="relative overflow-hidden rounded-lg border border-line">
               {/* Foto servida pela API via proxy; tamanho já reduzido no envio. */}
               <img
                 src={`/api${photo.path}`}
@@ -115,7 +112,7 @@ export function GymPhotosManager({
                 loading="lazy"
               />
               {photo.isFacade ? (
-                <span className="absolute left-2 top-2 rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-slate-900 shadow">
+                <span className="absolute left-2 top-2 rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-fg shadow">
                   Fachada
                 </span>
               ) : null}
@@ -183,7 +180,7 @@ export function GymPhotosManager({
         >
           {busy ?? 'Adicionar fotos'}
         </Button>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-fg-muted">
           {photos.length} de {MAX_GYM_PHOTOS} · JPEG, PNG ou WebP. A foto é reduzida antes do envio.
         </span>
       </div>

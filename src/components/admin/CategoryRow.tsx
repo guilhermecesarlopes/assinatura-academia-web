@@ -10,7 +10,7 @@ import { apiClient } from '@/lib/api/client';
 import { formatCents, parseBrlToCents } from '@/lib/format';
 
 const centsToInput = (cents: number) => (cents / 100).toFixed(2).replace('.', ',');
-const INPUT = 'w-full rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm';
+const INPUT = 'w-full rounded-lg border border-line bg-surface px-2 py-1 text-sm';
 
 // Linha da tabela de categorias com edição no lugar (nome e preço do avulso; o nível não muda).
 export function CategoryRow({ category }: { category: Category }) {
@@ -64,7 +64,7 @@ export function CategoryRow({ category }: { category: Category }) {
     return (
       <tr>
         <td className="px-4 py-3 font-medium">{category.name}</td>
-        <td className="px-4 py-3 text-slate-600">{category.rank}</td>
+        <td className="px-4 py-3 text-fg-muted">{category.rank}</td>
         <td className="px-4 py-3 text-right tabular-nums">
           {formatCents(category.singleCheckinPriceCents)}
         </td>
@@ -78,10 +78,10 @@ export function CategoryRow({ category }: { category: Category }) {
   }
 
   return (
-    <tr className="bg-slate-50">
+    <tr className="bg-raised">
       <td colSpan={4} className="px-4 py-3">
         <form onSubmit={onSubmit} className="flex flex-wrap items-end gap-3" noValidate>
-          <label className="block min-w-40 flex-1 text-xs font-medium text-slate-600">
+          <label className="block min-w-40 flex-1 text-xs font-medium text-fg-muted">
             Nome
             <input
               className={INPUT}
@@ -90,7 +90,7 @@ export function CategoryRow({ category }: { category: Category }) {
               onChange={(e) => setName(e.target.value)}
             />
           </label>
-          <label className="block w-36 text-xs font-medium text-slate-600">
+          <label className="block w-36 text-xs font-medium text-fg-muted">
             Avulso (R$)
             <input
               className={INPUT}
@@ -106,11 +106,11 @@ export function CategoryRow({ category }: { category: Category }) {
             Cancelar
           </Button>
           {error ? (
-            <p role="alert" className="w-full text-sm text-red-600">
+            <p role="alert" className="w-full text-sm text-red-300">
               {error}
             </p>
           ) : (
-            <p className="w-full text-xs text-slate-500">
+            <p className="w-full text-xs text-fg-muted">
               O novo preço vale para as próximas compras de avulso.
             </p>
           )}
