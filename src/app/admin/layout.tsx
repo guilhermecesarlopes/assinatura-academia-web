@@ -7,9 +7,9 @@ const NAV: readonly NavItem[] = [
   { href: '/admin', label: 'Início', exact: true },
   { href: '/admin/academias', label: 'Academias' },
   { href: '/admin/regras-de-repasse', label: 'Regras de repasse' },
-  { href: '/admin/repasses', label: 'Pagamento às academias', soon: true },
-  { href: '/admin/relatorios', label: 'Relatórios', soon: true },
-  { href: '/admin/auditoria', label: 'Auditoria', soon: true },
+  { href: '/admin/repasses', label: 'Pagamento às academias' },
+  { href: '/admin/relatorios', label: 'Relatórios' },
+  { href: '/admin/auditoria', label: 'Auditoria' },
 ];
 
 // Todo o /admin exige papel admin (checado na API via /me a cada requisição).

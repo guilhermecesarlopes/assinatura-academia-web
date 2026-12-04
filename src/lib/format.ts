@@ -1,4 +1,4 @@
-import type { GymStatus } from '@assinatura-academia/contracts';
+import type { GymStatus, PayoutStatus } from '@assinatura-academia/contracts';
 
 // Formatação para exibição em pt-BR. Datas sempre no fuso de São Paulo.
 const TZ = 'America/Sao_Paulo';
@@ -36,3 +36,20 @@ export function parseBrlToCents(input: string): number | null {
   if (!/^\d+(\.\d{1,2})?$/.test(normalized)) return null;
   return Math.round(Number(normalized) * 100);
 }
+
+export const PAYOUT_STATUS_LABEL: Record<PayoutStatus, string> = {
+  open: 'A pagar',
+  processing: 'Em processamento',
+  paid: 'Pago',
+  failed: 'Falhou',
+};
+
+// Dia anterior a uma data AAAA-MM-DD (sem fuso).
+export const previousIsoDate = (date: string): string => {
+  const d = new Date(`${date}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+};
+
+// Primeiro dia do mês de uma data AAAA-MM-DD.
+export const monthStartIso = (date: string): string => `${date.slice(0, 8)}01`;

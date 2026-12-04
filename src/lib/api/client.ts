@@ -22,3 +22,6 @@ export async function apiClient<T extends z.ZodType>(
     return networkError();
   }
 }
+
+// Endereço para baixar um arquivo da API (ex.: CSV) com um link comum, pelo mesmo proxy.
+export const apiDownloadUrl = (path: string): string => `/api${path}`;
