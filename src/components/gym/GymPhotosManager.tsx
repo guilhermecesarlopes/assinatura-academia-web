@@ -15,7 +15,8 @@ import { Button } from '@/components/ui/Button';
 import { apiClient, apiUpload } from '@/lib/api/client';
 import { prepareImage } from '@/lib/image';
 
-// Fotos da academia: enviar (várias de uma vez) e remover com confirmação na própria foto.
+// Fotos da academia: enviar (várias de uma vez), escolher a fachada (obrigatória para aprovação;
+// é a miniatura do app) e remover com confirmação na própria foto.
 export function GymPhotosManager({
   gymId,
   photos,
@@ -29,6 +30,7 @@ export function GymPhotosManager({
   const [confirming, setConfirming] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const free = MAX_GYM_PHOTOS - photos.length;
+  const hasFacade = photos.some((p) => p.isFacade);
 
   async function onFiles(e: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
@@ -58,6 +60,22 @@ export function GymPhotosManager({
     router.refresh();
   }
 
+  async function markFacade(photoId: string) {
+    setError(null);
+    setBusy('Salvando…');
+    const res = await apiClient(
+      `/gyms/${encodeURIComponent(gymId)}/photos/${encodeURIComponent(photoId)}/facade`,
+      GymPhotoSchema,
+      { method: 'PUT' },
+    );
+    setBusy(null);
+    if (!res.ok) {
+      setError(res.message);
+      return;
+    }
+    router.refresh();
+  }
+
   async function remove(photoId: string) {
     setError(null);
     setBusy('Removendo…');
@@ -79,7 +97,8 @@ export function GymPhotosManager({
     <div className="space-y-4">
       {photos.length === 0 ? (
         <p className="text-sm text-slate-500">
-          Nenhuma foto ainda. Academias com fotos chamam mais atenção no app.
+          Nenhuma foto ainda. Comece pela <strong>fachada</strong>: ela é obrigatória para a
+          aprovação e é a foto que o atleta vê no mapa do app.
         </p>
       ) : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -95,7 +114,23 @@ export function GymPhotosManager({
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 bg-gradient-to-t from-black/60 to-transparent p-2">
+              {photo.isFacade ? (
+                <span className="absolute left-2 top-2 rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-slate-900 shadow">
+                  Fachada
+                </span>
+              ) : null}
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-end gap-1 bg-gradient-to-t from-black/60 to-transparent p-2">
+                {!photo.isFacade && confirming !== photo.id ? (
+                  <Button
+                    variant="secondary"
+                    className="px-2 py-1 text-xs"
+                    disabled={busy !== null}
+                    aria-label={`Usar a foto ${i + 1} como fachada`}
+                    onClick={() => void markFacade(photo.id)}
+                  >
+                    Usar como fachada
+                  </Button>
+                ) : null}
                 {confirming === photo.id ? (
                   <>
                     <Button
@@ -152,6 +187,11 @@ export function GymPhotosManager({
           {photos.length} de {MAX_GYM_PHOTOS} · JPEG, PNG ou WebP. A foto é reduzida antes do envio.
         </span>
       </div>
+      {photos.length > 0 && !hasFacade ? (
+        <Alert tone="error">
+          Marque qual foto é a fachada: é obrigatória para a aprovação e aparece no app.
+        </Alert>
+      ) : null}
       {error ? <Alert tone="error">{error}</Alert> : null}
     </div>
   );
