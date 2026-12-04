@@ -110,14 +110,14 @@ export default async function AuditLogs({
 
       <form method="get" className="mb-4 flex flex-wrap items-end gap-3">
         <div className="space-y-1">
-          <label htmlFor="action" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="action" className="block text-sm font-medium text-fg-soft">
             Tipo
           </label>
           <select
             id="action"
             name="action"
             defaultValue={active.action ?? ''}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="rounded-lg border border-line bg-surface px-3 py-2 text-sm"
           >
             <option value="">Todos</option>
             {ACTION_FILTERS.map((f) => (
@@ -128,7 +128,7 @@ export default async function AuditLogs({
           </select>
         </div>
         <div className="space-y-1">
-          <label htmlFor="entityId" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="entityId" className="block text-sm font-medium text-fg-soft">
             ID do registro
           </label>
           <input
@@ -136,17 +136,17 @@ export default async function AuditLogs({
             name="entityId"
             defaultValue={active.entityId ?? ''}
             placeholder="opcional"
-            className="w-80 max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm"
+            className="w-80 max-w-full rounded-lg border border-line bg-surface px-3 py-2 font-mono text-sm"
           />
         </div>
         <button
           type="submit"
-          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          className="rounded-full bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
           Filtrar
         </button>
         {base.size > 0 ? (
-          <Link href="/admin/auditoria" className="py-2 text-sm text-brand-700 hover:underline">
+          <Link href="/admin/auditoria" className="py-2 text-sm text-link hover:underline">
             Limpar
           </Link>
         ) : null}
@@ -171,21 +171,19 @@ export default async function AuditLogs({
             const entity = ENTITY_LABEL[log.entity] ?? log.entity;
             return (
               <tr key={log.id} className="align-top">
-                <Td className="whitespace-nowrap text-slate-600">
-                  {formatDateTime(log.createdAt)}
-                </Td>
+                <Td className="whitespace-nowrap text-fg-muted">{formatDateTime(log.createdAt)}</Td>
                 <Td className="font-medium">{ACTION_LABEL[log.action] ?? log.action}</Td>
                 <Td>
                   {href ? (
-                    <Link href={href} className="text-brand-700 hover:underline">
+                    <Link href={href} className="text-link hover:underline">
                       {entity}
                     </Link>
                   ) : (
                     entity
                   )}
                 </Td>
-                <Td className="text-slate-600">{log.actor?.name ?? 'Sistema'}</Td>
-                <Td className="max-w-md break-words text-xs text-slate-500">
+                <Td className="text-fg-muted">{log.actor?.name ?? 'Sistema'}</Td>
+                <Td className="max-w-md break-words text-xs text-fg-muted">
                   {formatMetadata(log.metadata)}
                 </Td>
               </tr>

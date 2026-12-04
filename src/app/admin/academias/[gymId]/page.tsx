@@ -18,8 +18,8 @@ const ACCOUNT_TYPE = { checking: 'Corrente', savings: 'Poupança' } as const;
 function Item({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</dt>
-      <dd className="mt-0.5 text-sm text-slate-900">{children}</dd>
+      <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">{label}</dt>
+      <dd className="mt-0.5 text-sm text-fg">{children}</dd>
     </div>
   );
 }
@@ -35,7 +35,7 @@ export default async function AdminGymDetail({ params }: { params: Promise<{ gym
   return (
     <>
       <p className="mb-2 text-sm">
-        <Link href="/admin/academias" className="text-brand-700 hover:underline">
+        <Link href="/admin/academias" className="text-link hover:underline">
           ← Academias
         </Link>
       </p>
@@ -64,7 +64,7 @@ export default async function AdminGymDetail({ params }: { params: Promise<{ gym
                       href={`https://www.openstreetmap.org/?mlat=${res.data.latitude}&mlon=${res.data.longitude}#map=17/${res.data.latitude}/${res.data.longitude}`}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="text-brand-700 hover:underline"
+                      className="text-link hover:underline"
                     >
                       Ver no mapa
                     </a>

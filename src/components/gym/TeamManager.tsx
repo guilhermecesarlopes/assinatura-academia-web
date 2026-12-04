@@ -108,9 +108,9 @@ export function TeamManager({
               <tr key={m.userId}>
                 <Td className="font-medium">
                   {m.name}
-                  {m.userId === myUserId ? <span className="text-slate-500"> (você)</span> : null}
+                  {m.userId === myUserId ? <span className="text-fg-muted"> (você)</span> : null}
                 </Td>
-                <Td className="text-slate-600">{m.email}</Td>
+                <Td className="text-fg-muted">{m.email}</Td>
                 <Td>
                   {canManage(myRole, m.role) && m.userId !== myUserId && roles.length > 1 ? (
                     <select
@@ -120,7 +120,7 @@ export function TeamManager({
                         const role = roles.find((r) => r === e.target.value);
                         if (role) void changeRole(m, role);
                       }}
-                      className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm"
+                      className="rounded-lg border border-line bg-surface px-2 py-1 text-sm"
                     >
                       {roles.map((r) => (
                         <option key={r} value={r}>
@@ -134,12 +134,12 @@ export function TeamManager({
                     </Badge>
                   )}
                 </Td>
-                <Td className="whitespace-nowrap text-slate-600">{formatDate(m.since)}</Td>
+                <Td className="whitespace-nowrap text-fg-muted">{formatDate(m.since)}</Td>
                 <Td className="text-right">
                   {canManage(myRole, m.role) && m.userId !== myUserId ? (
                     confirming === m.userId ? (
                       <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                        <span className="text-xs text-slate-600">Perde o acesso.</span>
+                        <span className="text-xs text-fg-muted">Perde o acesso.</span>
                         <Button variant="danger" onClick={() => void remove(m)}>
                           Confirmar
                         </Button>
@@ -207,7 +207,7 @@ function AddMemberForm({
   return (
     <Card title="Adicionar pessoa">
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-fg-muted">
           A pessoa precisa ter conta na plataforma. Adicione pelo e-mail que ela usa para entrar.
         </p>
         <Field
@@ -233,7 +233,7 @@ function AddMemberForm({
             </option>
           ))}
         </Select>
-        <p className="text-xs text-slate-500">{ROLE_HELP[role]}</p>
+        <p className="text-xs text-fg-muted">{ROLE_HELP[role]}</p>
         <Button type="submit" disabled={busy} className="w-full">
           {busy ? 'Adicionando…' : 'Adicionar'}
         </Button>

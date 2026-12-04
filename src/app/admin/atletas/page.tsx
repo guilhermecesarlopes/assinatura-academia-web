@@ -61,7 +61,7 @@ export default async function AdminAthletes({
       <form method="get" className="mb-4 flex flex-wrap items-end gap-3">
         {tab !== 'all' ? <input type="hidden" name="status" value={tab} /> : null}
         <div className="space-y-1">
-          <label htmlFor="q" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="q" className="block text-sm font-medium text-fg-soft">
             Nome ou e-mail
           </label>
           <input
@@ -72,20 +72,17 @@ export default async function AdminAthletes({
             minLength={2}
             maxLength={100}
             placeholder="Ex.: maria ou @gmail.com"
-            className="w-80 max-w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="w-80 max-w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm"
           />
         </div>
         <button
           type="submit"
-          className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
+          className="rounded-full bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"
         >
           Buscar
         </button>
         {active.q ? (
-          <Link
-            href={href({ status: tab })}
-            className="py-2 text-sm text-brand-700 hover:underline"
-          >
+          <Link href={href({ status: tab })} className="py-2 text-sm text-link hover:underline">
             Limpar busca
           </Link>
         ) : null}
@@ -116,30 +113,30 @@ export default async function AdminAthletes({
       ) : (
         <Table head={['Atleta', 'E-mail', 'Assinatura', 'Conta', 'Cadastro']}>
           {res.data.items.map((a) => (
-            <tr key={a.id} className="hover:bg-slate-50">
+            <tr key={a.id} className="hover:bg-raised">
               <Td>
                 <Link
                   href={`/admin/atletas/${a.id}`}
-                  className="font-medium text-brand-700 hover:underline"
+                  className="font-medium text-link hover:underline"
                 >
                   {a.name}
                 </Link>
               </Td>
-              <Td className="text-slate-600">{a.email}</Td>
+              <Td className="text-fg-muted">{a.email}</Td>
               <Td>
                 {a.subscription ? (
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="text-slate-700">{a.subscription.planName}</span>
+                    <span className="text-fg-soft">{a.subscription.planName}</span>
                     <SubscriptionStatusBadge status={a.subscription.status} />
                   </span>
                 ) : (
-                  <span className="text-slate-400">Sem assinatura</span>
+                  <span className="text-fg-faint">Sem assinatura</span>
                 )}
               </Td>
               <Td>
                 <UserStatusBadge status={a.status} />
               </Td>
-              <Td className="text-slate-600">{formatDate(a.createdAt)}</Td>
+              <Td className="text-fg-muted">{formatDate(a.createdAt)}</Td>
             </tr>
           ))}
         </Table>

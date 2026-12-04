@@ -61,7 +61,7 @@ export function AthleteBlockForm({ userId, status }: { userId: string; status: U
     <form onSubmit={onSubmit} className="space-y-4" noValidate>
       {blocking ? (
         <>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-fg-muted">
             O atleta perde o acesso na hora (é desconectado de todos os aparelhos). A assinatura não
             é cancelada.
           </p>
@@ -75,7 +75,7 @@ export function AthleteBlockForm({ userId, status }: { userId: string; status: U
           />
         </>
       ) : (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-fg-muted">
           A conta está bloqueada. Ao desbloquear, o atleta volta a entrar normalmente.
         </p>
       )}

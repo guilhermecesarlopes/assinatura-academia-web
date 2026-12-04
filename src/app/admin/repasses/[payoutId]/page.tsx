@@ -18,8 +18,8 @@ const ACCOUNT_TYPE = { checking: 'Corrente', savings: 'Poupança' } as const;
 function Item({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</dt>
-      <dd className="mt-0.5 text-sm text-slate-900">{children}</dd>
+      <dt className="text-xs font-medium uppercase tracking-wide text-fg-muted">{label}</dt>
+      <dd className="mt-0.5 text-sm text-fg">{children}</dd>
     </div>
   );
 }
@@ -39,7 +39,7 @@ export default async function AdminPayoutDetail({
   return (
     <>
       <p className="mb-2 text-sm">
-        <Link href="/admin/repasses" className="text-brand-700 hover:underline">
+        <Link href="/admin/repasses" className="text-link hover:underline">
           ← Pagamento às academias
         </Link>
       </p>

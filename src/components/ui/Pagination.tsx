@@ -14,14 +14,14 @@ export function Pagination({
   return (
     <div className="mt-4 flex justify-between text-sm">
       {hasCursor ? (
-        <Link href={firstHref} className="text-brand-700 hover:underline">
+        <Link href={firstHref} className="text-link hover:underline">
           ← Início da lista
         </Link>
       ) : (
         <span />
       )}
       {nextHref ? (
-        <Link href={nextHref} className="text-brand-700 hover:underline">
+        <Link href={nextHref} className="text-link hover:underline">
           Próxima página →
         </Link>
       ) : null}

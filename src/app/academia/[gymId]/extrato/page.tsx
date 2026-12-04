@@ -43,7 +43,7 @@ export default async function Statement({
               <p className="text-3xl font-semibold tabular-nums">
                 {formatCents(res.data.pending.totalCents)}
               </p>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-fg-muted">
                 {res.data.pending.checkinCount} check-in(s) confirmado(s) ainda não fechados.
               </p>
             </Card>
@@ -64,13 +64,13 @@ export default async function Statement({
                     <Td>
                       <PayoutStatusBadge status={p.status} />
                       {p.status === 'failed' && p.failureReason ? (
-                        <p className="mt-1 text-xs text-red-700">{p.failureReason}</p>
+                        <p className="mt-1 text-xs text-red-300">{p.failureReason}</p>
                       ) : null}
                     </Td>
-                    <Td className="whitespace-nowrap text-slate-600">
+                    <Td className="whitespace-nowrap text-fg-muted">
                       {p.paidAt ? formatDate(p.paidAt) : '—'}
                     </Td>
-                    <Td className="text-slate-600">{p.reference ?? '—'}</Td>
+                    <Td className="text-fg-muted">{p.reference ?? '—'}</Td>
                   </tr>
                 ))}
               </Table>

@@ -23,12 +23,12 @@ function Stat({
 }) {
   const body = (
     <>
-      <p className="text-sm text-slate-600">{label}</p>
+      <p className="text-sm text-fg-muted">{label}</p>
       <p className="mt-1 text-3xl font-semibold tabular-nums">{value}</p>
-      {detail ? <p className="mt-1 text-xs text-slate-500">{detail}</p> : null}
+      {detail ? <p className="mt-1 text-xs text-fg-muted">{detail}</p> : null}
     </>
   );
-  const cls = 'block rounded-xl border border-slate-200 bg-white p-5 shadow-sm';
+  const cls = 'block rounded-xl border border-line bg-surface p-5 shadow-sm';
   return href ? (
     <Link href={href} className={`${cls} transition-colors hover:border-brand-300`}>
       {body}
@@ -99,17 +99,17 @@ export default async function AdminHome() {
             </Card>
             <Card title="Atletas">
               <p className="text-3xl font-semibold tabular-nums">{dash.data.athletes.total}</p>
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-fg-muted">
                 {dash.data.athletes.newLast30Days} novos nos últimos 30 dias
               </p>
             </Card>
             <Card title="Academias">
               <p className="text-3xl font-semibold tabular-nums">{dash.data.gyms.approved}</p>
-              <p className="mt-1 text-sm text-slate-600">parceiras aprovadas</p>
+              <p className="mt-1 text-sm text-fg-muted">parceiras aprovadas</p>
               {dash.data.gyms.pending > 0 ? (
                 <Link
                   href="/admin/academias"
-                  className="mt-3 inline-block text-sm font-medium text-brand-700 hover:underline"
+                  className="mt-3 inline-block text-sm font-medium text-link hover:underline"
                 >
                   {dash.data.gyms.pending} cadastro(s) aguardando análise →
                 </Link>

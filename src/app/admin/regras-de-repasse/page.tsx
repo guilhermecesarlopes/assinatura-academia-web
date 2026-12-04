@@ -68,9 +68,9 @@ export default async function PayoutRules() {
               Nenhuma regra cadastrada. Sem regra, check-ins não geram repasse.
             </Alert>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-              <table className="min-w-full divide-y divide-slate-200 text-sm">
-                <thead className="bg-slate-50 text-left text-slate-600">
+            <div className="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
+              <table className="min-w-full divide-y divide-line text-sm">
+                <thead className="bg-raised text-left text-fg-muted">
                   <tr>
                     <th scope="col" className="px-4 py-3 font-medium">
                       Categoria
@@ -89,18 +89,18 @@ export default async function PayoutRules() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-line">
                   {rules.data.items.map((rule) => (
                     <tr key={rule.id}>
                       <td className="px-4 py-3 font-medium">{rule.category.name}</td>
                       <td className="px-4 py-3 text-right tabular-nums">
                         {formatCents(rule.amountPerCheckinCents)}
                       </td>
-                      <td className="px-4 py-3 text-slate-600">
+                      <td className="px-4 py-3 text-fg-muted">
                         {formatIsoDate(rule.effectiveFrom)}
                       </td>
                       <td className="px-4 py-3">{STATE_BADGE[states.get(rule.id) ?? 'past']}</td>
-                      <td className="px-4 py-3 text-slate-600">{formatDateTime(rule.createdAt)}</td>
+                      <td className="px-4 py-3 text-fg-muted">{formatDateTime(rule.createdAt)}</td>
                     </tr>
                   ))}
                 </tbody>

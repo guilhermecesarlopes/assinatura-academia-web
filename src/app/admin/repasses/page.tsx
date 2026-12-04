@@ -63,16 +63,16 @@ export default async function AdminPayouts({
           ) : (
             <Table head={['Academia', 'Período', 'Check-ins', 'Valor', 'Status']}>
               {res.data.items.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-50">
+                <tr key={p.id} className="hover:bg-raised">
                   <Td>
                     <Link
                       href={`/admin/repasses/${p.id}`}
-                      className="font-medium text-brand-700 hover:underline"
+                      className="font-medium text-link hover:underline"
                     >
                       {p.gym.name}
                     </Link>
                   </Td>
-                  <Td className="whitespace-nowrap text-slate-600">
+                  <Td className="whitespace-nowrap text-fg-muted">
                     {formatIsoDate(p.periodStart)} a {formatIsoDate(p.periodEnd)}
                   </Td>
                   <Td className="text-right tabular-nums">{p.checkinCount}</Td>

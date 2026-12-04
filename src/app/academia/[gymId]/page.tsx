@@ -54,10 +54,10 @@ export default async function GymHome({ params }: { params: Promise<{ gymId: str
           <Link
             key={s.path}
             href={`/academia/${gymId}/${s.path}`}
-            className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-colors hover:border-brand-300"
+            className="rounded-xl border border-line bg-surface p-6 shadow-sm transition-colors hover:border-brand-300"
           >
             <h2 className="font-semibold">{s.title}</h2>
-            <p className="mt-1 text-sm text-slate-600">{s.text}</p>
+            <p className="mt-1 text-sm text-fg-muted">{s.text}</p>
           </Link>
         ))}
       </div>

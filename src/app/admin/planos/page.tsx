@@ -23,12 +23,12 @@ function Th({ children, right = false }: { children: ReactNode; right?: boolean 
 
 function SimpleTable({ head, children }: { head: ReactNode; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-      <table className="min-w-full divide-y divide-slate-200 text-sm">
-        <thead className="bg-slate-50 text-left text-slate-600">
+    <div className="overflow-x-auto rounded-xl border border-line bg-surface shadow-sm">
+      <table className="min-w-full divide-y divide-line text-sm">
+        <thead className="bg-raised text-left text-fg-muted">
           <tr>{head}</tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">{children}</tbody>
+        <tbody className="divide-y divide-line">{children}</tbody>
       </table>
     </div>
   );
@@ -50,8 +50,8 @@ export default async function AdminCatalog() {
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
           <section>
-            <h2 className="mb-1 text-base font-semibold text-slate-900">Planos</h2>
-            <p className="mb-3 text-sm text-slate-600">
+            <h2 className="mb-1 text-base font-semibold text-fg">Planos</h2>
+            <p className="mb-3 text-sm text-fg-muted">
               O preço de um plano não muda depois de criado, porque a recorrência continua cobrando
               o valor da assinatura. Para mudar o preço, crie um plano novo e desative o antigo:
               quem já assina segue no preço antigo.
@@ -84,8 +84,8 @@ export default async function AdminCatalog() {
           </section>
 
           <section>
-            <h2 className="mb-1 text-base font-semibold text-slate-900">Categorias</h2>
-            <p className="mb-3 text-sm text-slate-600">
+            <h2 className="mb-1 text-base font-semibold text-fg">Categorias</h2>
+            <p className="mb-3 text-sm text-fg-muted">
               O nível define o acesso: um plano de nível N entra nas academias de nível N ou menor.
               Por isso o nível não muda; nome e preço do avulso podem mudar.
             </p>

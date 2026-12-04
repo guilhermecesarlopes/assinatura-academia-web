@@ -20,10 +20,7 @@ export default async function CriarContaPage({
       footer={
         <>
           Já tem conta?{' '}
-          <Link
-            href={`/entrar?para=${encodeURIComponent(next)}`}
-            className="font-medium text-brand-700"
-          >
+          <Link href={`/entrar?para=${encodeURIComponent(next)}`} className="font-medium text-link">
             Entrar
           </Link>
         </>

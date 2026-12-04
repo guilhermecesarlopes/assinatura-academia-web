@@ -14,13 +14,13 @@ export default async function ContaPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-4 px-6">
       <h1 className="text-2xl font-semibold">Olá, {me.name.split(' ')[0]}</h1>
-      <p className="text-slate-600">
+      <p className="text-fg-muted">
         O painel web é para academias parceiras e para a equipe da plataforma. Para treinar, use o
         app Assinatura Academia no celular.
       </p>
-      <p className="text-slate-600">
+      <p className="text-fg-muted">
         Tem uma academia?{' '}
-        <Link href="/cadastre-sua-academia" className="font-medium text-brand-700">
+        <Link href="/cadastre-sua-academia" className="font-medium text-link">
           Cadastre como parceira
         </Link>
         .
