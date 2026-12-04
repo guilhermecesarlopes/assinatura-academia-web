@@ -28,7 +28,7 @@ export default async function GymLayout({
       : []),
   ];
   return (
-    <AppShell area="Academia" title={gym.name} userName={me.name} nav={nav}>
+    <AppShell area="Academia" title={gym.name} userName={me.name} nav={nav} layout="top">
       {children}
     </AppShell>
   );

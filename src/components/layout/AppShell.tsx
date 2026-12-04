@@ -12,12 +12,15 @@ export function AppShell({
   title,
   userName,
   nav,
+  layout = 'side',
   children,
 }: {
   area: string;
   title: string;
   userName: string;
   nav: readonly NavItem[];
+  // side: menu lateral (super admin); top: barra superior com o menu em pílulas (academia).
+  layout?: 'side' | 'top';
   children: ReactNode;
 }) {
   const brand = (
@@ -29,6 +32,35 @@ export function AppShell({
       </span>
     </Link>
   );
+  if (layout === 'top') {
+    return (
+      <div className="min-h-screen bg-ink">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 px-6 py-5 md:px-8">
+          <Link href="/conta" className="flex items-center gap-3.5 text-fg hover:text-fg">
+            <Logo size={36} />
+            <span className="flex flex-col">
+              <span className="font-display text-lg leading-tight font-black uppercase">
+                {area}
+              </span>
+              <span className="text-sm text-fg-muted">{title}</span>
+            </span>
+          </Link>
+          <nav aria-label="Seções da academia" className="flex flex-wrap gap-1">
+            {nav.map((item) => (
+              <NavLink key={item.href} item={item} variant="pill" />
+            ))}
+          </nav>
+          <div className="flex items-center gap-3">
+            <span className="text-sm text-fg-soft">{userName}</span>
+            <LogoutButton />
+          </div>
+        </header>
+        <main className="mx-auto w-full max-w-[1440px] space-y-6 px-6 pt-6 pb-10 md:px-8">
+          {children}
+        </main>
+      </div>
+    );
+  }
   return (
     <div className="flex min-h-screen bg-ink">
       <aside className="hidden w-[260px] shrink-0 border-r border-white/10 px-4 py-6 md:block">
