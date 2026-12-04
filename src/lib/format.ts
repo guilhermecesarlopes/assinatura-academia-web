@@ -1,4 +1,12 @@
-import type { GymStatus, PayoutStatus } from '@assinatura-academia/contracts';
+import type {
+  CheckinStatus,
+  GymStatus,
+  PaymentKind,
+  PaymentStatus,
+  PayoutStatus,
+  SubscriptionStatus,
+  UserStatus,
+} from '@assinatura-academia/contracts';
 
 // Formatação para exibição em pt-BR. Datas sempre no fuso de São Paulo.
 const TZ = 'America/Sao_Paulo';
@@ -53,3 +61,43 @@ export const previousIsoDate = (date: string): string => {
 
 // Primeiro dia do mês de uma data AAAA-MM-DD.
 export const monthStartIso = (date: string): string => `${date.slice(0, 8)}01`;
+
+export const USER_STATUS_LABEL: Record<UserStatus, string> = {
+  active: 'Ativo',
+  blocked: 'Bloqueado',
+  deleted: 'Excluído',
+};
+
+export const SUBSCRIPTION_STATUS_LABEL: Record<SubscriptionStatus, string> = {
+  pending: 'Aguardando pagamento',
+  active: 'Ativa',
+  past_due: 'Pagamento atrasado',
+  canceled: 'Cancelada',
+  expired: 'Encerrada',
+};
+
+export const CHECKIN_STATUS_LABEL: Record<CheckinStatus, string> = {
+  pending: 'Aguardando recepção',
+  confirmed: 'Confirmado',
+  rejected: 'Recusado',
+  expired: 'Expirou',
+  canceled: 'Cancelado',
+};
+
+export const PAYMENT_STATUS_LABEL: Record<PaymentStatus, string> = {
+  pending: 'Pendente',
+  paid: 'Pago',
+  failed: 'Falhou',
+  refunded: 'Estornado',
+  canceled: 'Cancelado',
+};
+
+export const PAYMENT_KIND_LABEL: Record<PaymentKind, string> = {
+  subscription_charge: 'Mensalidade',
+  checkin_pack: 'Check-in avulso',
+};
+
+// O método vem como texto livre do gateway; os conhecidos ganham nome amigável.
+const PAYMENT_METHOD_LABEL: Record<string, string> = { pix: 'Pix', credit_card: 'Cartão' };
+export const paymentMethodLabel = (method: string): string =>
+  PAYMENT_METHOD_LABEL[method] ?? method;
