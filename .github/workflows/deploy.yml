@@ -34,9 +34,9 @@ jobs:
       - name: Build e deploy (Cloudflare Workers via OpenNext)
         run: |
           if [ "$TARGET" = "production" ]; then
-            export NEXT_PUBLIC_API_URL="https://assinatura-academia-api.guilherme-lopes-08a.workers.dev"
+            export NEXT_PUBLIC_API_URL="https://assinatura-academia-api.guiclopes12.workers.dev"
           else
-            export NEXT_PUBLIC_API_URL="https://assinatura-academia-api-staging.guilherme-lopes-08a.workers.dev"
+            export NEXT_PUBLIC_API_URL="https://assinatura-academia-api-staging.guiclopes12.workers.dev"
           fi
           pnpm exec opennextjs-cloudflare build
           pnpm exec opennextjs-cloudflare deploy --env "$TARGET"
