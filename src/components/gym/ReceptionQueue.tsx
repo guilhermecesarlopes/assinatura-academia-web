@@ -33,7 +33,21 @@ const remaining = (expiresAt: string, now: number) =>
 
 const mmss = (ms: number) => {
   const s = Math.ceil(ms / 1000);
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+};
+
+const hm = (at: number | string) =>
+  new Date(at).toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'America/Sao_Paulo',
+  });
+
+// Selo da categoria: sempre com letra, nunca só cor (identidade Pulso).
+const CATEGORY_BG: Record<number, string> = {
+  1: 'bg-cat-bronze',
+  2: 'bg-cat-prata',
+  3: 'bg-cat-ouro',
 };
 
 // Bipe curto gerado no navegador (sem arquivo de áudio). Só toca depois que alguém liga o som,
@@ -62,6 +76,7 @@ export function ReceptionQueue({
   const [soundOn, setSoundOn] = useState(false);
   const [fresh, setFresh] = useState<ReadonlySet<string>>(new Set());
   const [notice, setNotice] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  const [confirmed, setConfirmed] = useState<{ id: string; name: string; at: number }[]>([]);
   const audio = useRef<AudioContext | null>(null);
   const known = useRef(new Set(initial.items.map((i) => i.id)));
   const base = `/gyms/${encodeURIComponent(gymId)}/checkins`;
@@ -120,6 +135,10 @@ export function ReceptionQueue({
             body: { reason },
           });
     if (res.ok) {
+      if (decision === 'confirm')
+        setConfirmed((c) =>
+          [{ id: item.id, name: item.athlete.name, at: Date.now() }, ...c].slice(0, 8),
+        );
       setNotice({
         tone: 'success',
         text:
@@ -139,54 +158,116 @@ export function ReceptionQueue({
     await refresh();
   }
 
-  const visible = queue.items.filter((i) => remaining(i.expiresAt, now) > 0);
+  const visible = queue.items
+    .filter((i) => remaining(i.expiresAt, now) > 0)
+    .sort((a, b) => new Date(a.expiresAt).getTime() - new Date(b.expiresAt).getTime());
+  const occ = queue.occupancyNow;
+  const occPct = occ && occ.capacity > 0 ? Math.min(100, (occ.used / occ.capacity) * 100) : 0;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-fg-muted">
-          <span>
-            {visible.length === 0
-              ? 'Ninguém aguardando.'
-              : `${visible.length} aguardando confirmação.`}
-          </span>
-          {queue.occupancyNow ? (
-            <Badge tone={queue.occupancyNow.level === 'full' ? 'danger' : 'neutral'}>
-              Lotação agora: {queue.occupancyNow.used}/{queue.occupancyNow.capacity} (
-              {OCCUPANCY_LABEL[queue.occupancyNow.level]})
-            </Badge>
-          ) : null}
+    <div className="flex flex-wrap items-start gap-6">
+      <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-end gap-3">
           {offline ? <Badge tone="warning">Sem conexão, tentando de novo…</Badge> : null}
+          <Button variant="secondary" onClick={toggleSound} aria-pressed={soundOn}>
+            {soundOn ? 'Alarme ligado' : 'Ligar alarme'}
+          </Button>
         </div>
-        <Button variant="secondary" onClick={toggleSound} aria-pressed={soundOn}>
-          {soundOn ? '🔔 Som ligado' : '🔕 Ligar som de aviso'}
-        </Button>
+
+        {visible.length > 0 ? (
+          <div
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-[rgba(255,140,145,0.45)] bg-[rgba(214,31,38,0.62)] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,200,202,0.45),0_12px_40px_rgba(214,31,38,0.35)] backdrop-blur-xl"
+          >
+            <span className="text-lg font-extrabold">
+              {visible.length === 1
+                ? '1 atleta aguardando confirmação'
+                : `${visible.length} atletas aguardando confirmação`}
+            </span>
+            <span className="text-sm font-bold">Confira nome e foto antes de confirmar</span>
+          </div>
+        ) : null}
+
+        {notice ? <Alert tone={notice.tone}>{notice.text}</Alert> : null}
+
+        {visible.length === 0 ? (
+          <div className="rounded-[28px] border border-dashed border-white/15 bg-surface p-12 text-center text-[15px] text-fg-muted">
+            Ninguém aguardando. Quando um atleta fizer check-in pelo app, ele aparece aqui na hora.
+          </div>
+        ) : (
+          <ul className="flex flex-col gap-4">
+            {visible.map((item, i) => (
+              <QueueCard
+                key={item.id}
+                item={item}
+                msLeft={remaining(item.expiresAt, now)}
+                first={i === 0}
+                isNew={fresh.has(item.id)}
+                onConfirm={() => decide(item, 'confirm')}
+                onReject={(reason) => decide(item, 'reject', reason)}
+              />
+            ))}
+          </ul>
+        )}
+        <p className="text-sm text-fg-muted">
+          Cada check-in fica {CHECKIN_WINDOW_MINUTES} minutos esperando a recepção. Depois disso ele
+          expira sozinho, não é descontado do atleta e a vaga é liberada.
+        </p>
       </div>
 
-      {notice ? <Alert tone={notice.tone}>{notice.text}</Alert> : null}
-
-      {visible.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-line bg-surface p-10 text-center text-sm text-fg-muted">
-          Quando um atleta fizer check-in pelo app, ele aparece aqui. Atualiza sozinho.
-        </div>
-      ) : (
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {visible.map((item) => (
-            <QueueCard
-              key={item.id}
-              item={item}
-              msLeft={remaining(item.expiresAt, now)}
-              isNew={fresh.has(item.id)}
-              onConfirm={() => decide(item, 'confirm')}
-              onReject={(reason) => decide(item, 'reject', reason)}
-            />
-          ))}
-        </ul>
-      )}
-      <p className="text-xs text-fg-muted">
-        Cada check-in fica {CHECKIN_WINDOW_MINUTES} minutos esperando a recepção. Depois disso ele
-        expira sozinho e a vaga é liberada.
-      </p>
+      <aside className="flex flex-[1_1_320px] flex-col gap-4">
+        <section className="flex flex-col gap-3.5 rounded-[26px] border border-white/10 bg-surface p-[22px]">
+          <h2 className="text-base font-extrabold">
+            {occ ? `Ocupação ${hm(occ.slotStart).slice(0, 2)}h` : 'Ocupação agora'}
+          </h2>
+          {occ ? (
+            <>
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display text-[44px] leading-none font-black">{occ.used}</span>
+                <span className="text-base text-fg-muted">
+                  de {occ.capacity} vagas · {OCCUPANCY_LABEL[occ.level]}
+                </span>
+              </div>
+              <div
+                className="h-3 overflow-hidden rounded-full bg-raised"
+                role="img"
+                aria-label={`${Math.round(occPct)}% ocupado`}
+              >
+                <div
+                  className={`h-full rounded-full ${occ.level === 'full' ? 'bg-brand-500' : 'bg-fg'}`}
+                  style={{ width: `${occPct}%` }}
+                />
+              </div>
+              {visible.length > 0 ? (
+                <span className="text-sm text-fg-muted">
+                  Inclui{' '}
+                  {visible.length === 1 ? 'o 1 aguardando' : `os ${visible.length} aguardando`}{' '}
+                  confirmação.
+                </span>
+              ) : null}
+            </>
+          ) : (
+            <span className="text-sm text-fg-muted">Sem horário de funcionamento agora.</span>
+          )}
+        </section>
+        <section className="flex flex-col gap-3 rounded-[26px] border border-white/10 bg-surface p-[22px]">
+          <h2 className="text-base font-extrabold">Confirmados agora há pouco</h2>
+          {confirmed.length === 0 ? (
+            <span className="text-sm text-fg-muted">
+              As entradas que você confirmar aparecem aqui.
+            </span>
+          ) : (
+            <ul className="flex flex-col gap-2.5">
+              {confirmed.map((c) => (
+                <li key={c.id} className="flex justify-between gap-3 text-[15px]">
+                  <span className="truncate">{c.name}</span>
+                  <span className="text-fg-muted">{hm(c.at)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </aside>
     </div>
   );
 }
@@ -194,12 +275,14 @@ export function ReceptionQueue({
 function QueueCard({
   item,
   msLeft,
+  first,
   isNew,
   onConfirm,
   onReject,
 }: {
   item: ReceptionCheckin;
   msLeft: number;
+  first: boolean;
   isNew: boolean;
   onConfirm: () => Promise<void>;
   onReject: (reason: string) => Promise<void>;
@@ -209,6 +292,7 @@ function QueueCard({
   const [reason, setReason] = useState('');
   const [error, setError] = useState<string | null>(null);
   const urgent = msLeft <= URGENT_MS;
+  const waitedMs = Date.now() - new Date(item.createdAt).getTime();
 
   async function run(action: () => Promise<void>) {
     setBusy(true);
@@ -228,44 +312,68 @@ function QueueCard({
 
   return (
     <li
-      className={`rounded-xl border bg-surface p-4 shadow-sm ${
-        urgent
-          ? 'border-red-500/40 ring-2 ring-red-500/40'
-          : isNew
-            ? 'border-brand-300 ring-2 ring-brand-100'
-            : 'border-line'
+      className={`flex flex-wrap items-center gap-6 rounded-[28px] bg-surface p-6 ${
+        urgent || first || isNew ? 'border-2 border-brand-500' : 'border border-white/10'
       }`}
     >
-      <div className="flex items-start gap-3">
-        {item.athlete.photoUrl ? (
-          <img src={item.athlete.photoUrl} alt="" className="h-14 w-14 rounded-full object-cover" />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-raised text-lg font-semibold text-fg-muted"
-          >
-            {item.athlete.name.slice(0, 1).toUpperCase()}
-          </div>
-        )}
-        <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold">{item.athlete.name}</p>
-          <p className="text-sm text-fg-muted">
-            Plano {item.category.name} · a {item.distanceM} m
-          </p>
+      {item.athlete.photoUrl ? (
+        <img
+          src={item.athlete.photoUrl}
+          alt={`Foto de ${item.athlete.name}`}
+          className="h-[120px] w-[120px] shrink-0 rounded-[28px] object-cover"
+        />
+      ) : (
+        <div
+          role="img"
+          aria-label="Atleta sem foto"
+          className="flex h-[120px] w-[120px] shrink-0 items-center justify-center rounded-[28px] bg-[repeating-linear-gradient(135deg,#2A2A2E_0_10px,#222226_10px_20px)] font-display text-4xl font-black text-fg-muted"
+        >
+          {item.athlete.name.slice(0, 1).toUpperCase()}
         </div>
+      )}
+
+      <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-2">
+        <span className="truncate text-[28px] leading-tight font-extrabold">
+          {item.athlete.name}
+        </span>
+        <span className="inline-flex items-center gap-2 text-base text-fg-soft">
+          <span
+            aria-hidden="true"
+            className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold text-ink ${
+              CATEGORY_BG[item.category.rank] ?? 'bg-fg-soft'
+            }`}
+          >
+            {item.category.name.slice(0, 1)}
+          </span>
+          Plano {item.category.name} · a {item.distanceM} m da academia
+        </span>
+        {urgent ? (
+          <span className="text-[15px] font-extrabold text-link">
+            Expira em menos de {Math.max(1, Math.ceil(msLeft / 60_000))}{' '}
+            {Math.ceil(msLeft / 60_000) <= 1 ? 'minuto' : 'minutos'}
+          </span>
+        ) : (
+          <span className="text-[15px] text-fg-muted">
+            {waitedMs < 60_000 ? 'Chegou agora' : `Chegou às ${hm(item.createdAt)}`}
+          </span>
+        )}
+      </div>
+
+      <div className="flex min-w-[140px] flex-col items-center">
         <span
-          className={`rounded-lg px-2 py-1 font-mono text-sm font-semibold tabular-nums ${
-            urgent ? 'bg-red-500/15 text-red-300' : 'bg-raised text-fg-soft'
+          className={`font-display text-[56px] leading-none font-black tabular-nums ${
+            urgent ? 'text-brand-500' : 'text-fg'
           }`}
           aria-label={`Tempo restante ${mmss(msLeft)}`}
         >
           {mmss(msLeft)}
         </span>
+        <span className="text-[13px] text-fg-muted">restantes</span>
       </div>
 
       {rejecting ? (
-        <div className="mt-4 space-y-2">
-          <label className="block text-sm font-medium text-fg-soft" htmlFor={`motivo-${item.id}`}>
+        <div className="flex min-w-[240px] flex-col gap-2.5">
+          <label className="text-sm font-bold text-fg-soft" htmlFor={`motivo-${item.id}`}>
             Motivo da recusa
           </label>
           <input
@@ -274,7 +382,7 @@ function QueueCard({
             onChange={(e) => setReason(e.target.value)}
             maxLength={200}
             placeholder="Ex.: pessoa diferente da foto"
-            className="block w-full rounded-lg border border-line px-3 py-2 text-sm"
+            className="block w-full rounded-xl border border-line bg-raised px-3.5 py-2.5 text-sm"
           />
           {error ? <p className="text-sm text-red-300">{error}</p> : null}
           <div className="flex gap-2">
@@ -287,11 +395,16 @@ function QueueCard({
           </div>
         </div>
       ) : (
-        <div className="mt-4 flex gap-2">
-          <Button disabled={busy} onClick={() => void run(onConfirm)} className="flex-1">
+        <div className="flex min-w-[200px] flex-col gap-2.5">
+          <Button disabled={busy} onClick={() => void run(onConfirm)} className="h-[60px] text-lg">
             {busy ? 'Confirmando…' : 'Confirmar entrada'}
           </Button>
-          <Button variant="secondary" disabled={busy} onClick={() => setRejecting(true)}>
+          <Button
+            variant="secondary"
+            disabled={busy}
+            onClick={() => setRejecting(true)}
+            className="h-12 text-[15px]"
+          >
             Recusar
           </Button>
         </div>
