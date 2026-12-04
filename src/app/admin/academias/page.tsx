@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { GymStatusBadge } from '@/components/admin/GymStatusBadge';
 import { PageTitle } from '@/components/layout/AppShell';
 import { Alert } from '@/components/ui/Alert';
+import { Pagination } from '@/components/ui/Pagination';
+import { Table, Td } from '@/components/ui/Table';
+import { Tabs } from '@/components/ui/Tabs';
 import { apiServer } from '@/lib/api/server';
 import { formatDate, GYM_STATUS_LABEL } from '@/lib/format';
 
@@ -46,22 +49,15 @@ export default async function AdminGyms({
         Academias
       </PageTitle>
 
-      <nav aria-label="Filtrar por status" className="mb-4 flex flex-wrap gap-2">
-        {TABS.map((t) => (
-          <Link
-            key={t}
-            href={tabHref(t)}
-            aria-current={t === tab ? 'page' : undefined}
-            className={`rounded-full px-3 py-1 text-sm font-medium ${
-              t === tab
-                ? 'bg-brand-600 text-white'
-                : 'bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50'
-            }`}
-          >
-            {t === 'all' ? 'Todas' : GYM_STATUS_LABEL[t]}
-          </Link>
-        ))}
-      </nav>
+      <Tabs
+        label="Filtrar por status"
+        current={tab}
+        items={TABS.map((t) => ({
+          key: t,
+          label: t === 'all' ? 'Todas' : GYM_STATUS_LABEL[t],
+          href: tabHref(t),
+        }))}
+      />
 
       {!res.ok ? (
         <Alert tone="error">{res.message}</Alert>
@@ -70,68 +66,36 @@ export default async function AdminGyms({
           {tab === 'pending' ? 'Nenhum cadastro aguardando análise.' : 'Nenhuma academia aqui.'}
         </Alert>
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-sm">
-            <thead className="bg-slate-50 text-left text-slate-600">
-              <tr>
-                <th scope="col" className="px-4 py-3 font-medium">
-                  Academia
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
-                  Cidade
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
-                  Categoria
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
-                  Status
-                </th>
-                <th scope="col" className="px-4 py-3 font-medium">
-                  Cadastro
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {res.data.items.map((gym) => (
-                <tr key={gym.id} className="hover:bg-slate-50">
-                  <td className="px-4 py-3">
-                    <Link
-                      href={`/admin/academias/${gym.id}`}
-                      className="font-medium text-brand-700 hover:underline"
-                    >
-                      {gym.name}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3 text-slate-600">
-                    {gym.city}/{gym.state}
-                  </td>
-                  <td className="px-4 py-3 text-slate-600">{gym.category.name}</td>
-                  <td className="px-4 py-3">
-                    <GymStatusBadge status={gym.status} />
-                  </td>
-                  <td className="px-4 py-3 text-slate-600">{formatDate(gym.createdAt)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <Table head={['Academia', 'Cidade', 'Categoria', 'Status', 'Cadastro']}>
+          {res.data.items.map((gym) => (
+            <tr key={gym.id} className="hover:bg-slate-50">
+              <Td>
+                <Link
+                  href={`/admin/academias/${gym.id}`}
+                  className="font-medium text-brand-700 hover:underline"
+                >
+                  {gym.name}
+                </Link>
+              </Td>
+              <Td className="text-slate-600">
+                {gym.city}/{gym.state}
+              </Td>
+              <Td className="text-slate-600">{gym.category.name}</Td>
+              <Td>
+                <GymStatusBadge status={gym.status} />
+              </Td>
+              <Td className="text-slate-600">{formatDate(gym.createdAt)}</Td>
+            </tr>
+          ))}
+        </Table>
       )}
 
-      {res.ok && (sp.cursor || res.data.nextCursor) ? (
-        <div className="mt-4 flex justify-between text-sm">
-          {sp.cursor ? (
-            <Link href={tabHref(tab)} className="text-brand-700 hover:underline">
-              ← Início da lista
-            </Link>
-          ) : (
-            <span />
-          )}
-          {res.data.nextCursor ? (
-            <Link href={nextHref(res.data.nextCursor)} className="text-brand-700 hover:underline">
-              Próxima página →
-            </Link>
-          ) : null}
-        </div>
+      {res.ok ? (
+        <Pagination
+          firstHref={tabHref(tab)}
+          hasCursor={Boolean(sp.cursor)}
+          nextHref={res.data.nextCursor ? nextHref(res.data.nextCursor) : null}
+        />
       ) : null}
     </>
   );
