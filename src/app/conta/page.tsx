@@ -20,7 +20,7 @@ export default async function ContaPage() {
       </p>
       <p className="text-slate-600">
         Tem uma academia?{' '}
-        <Link href="/academia/cadastro" className="font-medium text-brand-700">
+        <Link href="/cadastre-sua-academia" className="font-medium text-brand-700">
           Cadastre como parceira
         </Link>
         .
