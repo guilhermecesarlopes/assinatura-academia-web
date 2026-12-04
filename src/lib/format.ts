@@ -1,4 +1,5 @@
 import type {
+  BillingInterval,
   CheckinStatus,
   GymStatus,
   PaymentKind,
@@ -101,3 +102,9 @@ export const PAYMENT_KIND_LABEL: Record<PaymentKind, string> = {
 const PAYMENT_METHOD_LABEL: Record<string, string> = { pix: 'Pix', credit_card: 'Cartão' };
 export const paymentMethodLabel = (method: string): string =>
   PAYMENT_METHOD_LABEL[method] ?? method;
+
+export const BILLING_INTERVAL_LABEL: Record<BillingInterval, string> = {
+  monthly: 'Mensal',
+  quarterly: 'Trimestral',
+  yearly: 'Anual',
+};
