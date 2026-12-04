@@ -46,3 +46,14 @@ export async function requireGym(
   }
   redirect('/conta');
 }
+
+// Gestão da academia (capacidade, equipe, extrato): dono, gestor ou admin. Recepção vai para a fila.
+export async function requireGymLeader(
+  gymId: string,
+  next: string,
+): Promise<{ me: MeResponse; gym: GymAccess }> {
+  const access = await requireGym(gymId, next);
+  if (access.gym.role === 'receptionist')
+    redirect(`/academia/${encodeURIComponent(gymId)}/recepcao`);
+  return access;
+}

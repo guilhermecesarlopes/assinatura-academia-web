@@ -20,9 +20,9 @@ export default async function GymLayout({
     { href: `${base}/recepcao`, label: 'Recepção' },
     ...(leader
       ? [
-          { href: `${base}/capacidade`, label: 'Capacidade', soon: true },
-          { href: `${base}/equipe`, label: 'Equipe', soon: true },
-          { href: `${base}/extrato`, label: 'Extrato', soon: true },
+          { href: `${base}/capacidade`, label: 'Capacidade' },
+          { href: `${base}/equipe`, label: 'Equipe' },
+          { href: `${base}/extrato`, label: 'Extrato' },
         ]
       : []),
   ];
