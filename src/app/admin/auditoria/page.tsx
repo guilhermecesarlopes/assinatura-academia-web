@@ -28,6 +28,10 @@ const ACTION_LABEL: Record<string, string> = {
   'subscription.recurrence_failed': 'Falha na cobrança recorrente',
   'user.deleted': 'Conta excluída (LGPD)',
   'user.blocked': 'Atleta bloqueado',
+  'category.created': 'Categoria criada',
+  'category.updated': 'Categoria alterada',
+  'plan.created': 'Plano criado',
+  'plan.updated': 'Plano alterado',
   'user.unblocked': 'Atleta desbloqueado',
 };
 
@@ -35,6 +39,8 @@ const ENTITY_LABEL: Record<string, string> = {
   gym: 'Academia',
   payout: 'Repasse',
   payout_rule: 'Regra de repasse',
+  category: 'Categoria',
+  plan: 'Plano',
   checkin: 'Check-in',
   subscription: 'Assinatura',
   user: 'Usuário',
@@ -48,6 +54,8 @@ const ACTION_FILTERS = [
   { value: 'checkin.', label: 'Check-ins' },
   { value: 'subscription.', label: 'Assinaturas' },
   { value: 'user.', label: 'Usuários' },
+  { value: 'plan.', label: 'Planos' },
+  { value: 'category.', label: 'Categorias' },
 ] as const;
 
 // Link para a tela do registro afetado, quando existe no painel.
@@ -55,6 +63,7 @@ function entityHref(log: AuditLog): string | null {
   if (!log.entityId) return null;
   if (log.entity === 'gym') return `/admin/academias/${log.entityId}`;
   if (log.entity === 'payout') return `/admin/repasses/${log.entityId}`;
+  if (log.entity === 'plan' || log.entity === 'category') return '/admin/planos';
   if (log.action === 'user.blocked' || log.action === 'user.unblocked')
     return `/admin/atletas/${log.entityId}`;
   return null;
