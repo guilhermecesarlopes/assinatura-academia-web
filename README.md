@@ -33,6 +33,16 @@ pnpm dev                          # web: :3000 (suba a API em :8787)
 **Proxy da API:** o navegador chama `/api/*` no próprio site e o Next repassa para a API
 (`next.config.ts`). Assim o cookie de login é do mesmo domínio do site.
 
+**Variáveis (todas públicas, `NEXT_PUBLIC_*`; nenhum segredo no front):**
+
+| Variável                | Para quê                                                        |
+| ----------------------- | --------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`   | endereço da API (o proxy `/api/*` aponta para ela)              |
+| `NEXT_PUBLIC_SITE_URL`  | endereço público do site (sitemap, canonical, Open Graph)       |
+| `NEXT_PUBLIC_INDEXABLE` | `true` só em produção: libera o Google; fora disso fica noindex |
+
+**Páginas públicas:** `/` (landing com planos vindos da API) e `/cadastre-sua-academia`.
+
 **Áreas:** `/entrar`, `/criar-conta`, `/conta` (manda cada um para o painel certo), `/admin` (só admin),
 `/academia/[gymId]` (equipe da academia; a recepção vê só a fila).
 
