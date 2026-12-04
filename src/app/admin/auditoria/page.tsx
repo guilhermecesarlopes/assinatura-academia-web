@@ -27,6 +27,8 @@ const ACTION_LABEL: Record<string, string> = {
   'checkin.rejected': 'Check-in rejeitado',
   'subscription.recurrence_failed': 'Falha na cobrança recorrente',
   'user.deleted': 'Conta excluída (LGPD)',
+  'user.blocked': 'Atleta bloqueado',
+  'user.unblocked': 'Atleta desbloqueado',
 };
 
 const ENTITY_LABEL: Record<string, string> = {
@@ -53,6 +55,8 @@ function entityHref(log: AuditLog): string | null {
   if (!log.entityId) return null;
   if (log.entity === 'gym') return `/admin/academias/${log.entityId}`;
   if (log.entity === 'payout') return `/admin/repasses/${log.entityId}`;
+  if (log.action === 'user.blocked' || log.action === 'user.unblocked')
+    return `/admin/atletas/${log.entityId}`;
   return null;
 }
 
