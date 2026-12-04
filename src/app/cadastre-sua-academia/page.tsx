@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'Cadastre sua academia',
   description:
     'Receba alunos da Assinatura Academia e ganhe por check-in confirmado. Cadastro gratuito.',
+  alternates: { canonical: '/cadastre-sua-academia' },
 };
 
 const NEXT = '/cadastre-sua-academia';
