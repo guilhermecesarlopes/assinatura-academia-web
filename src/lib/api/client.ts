@@ -25,3 +25,25 @@ export async function apiClient<T extends z.ZodType>(
 
 // Endereço para baixar um arquivo da API (ex.: CSV) com um link comum, pelo mesmo proxy.
 export const apiDownloadUrl = (path: string): string => `/api${path}`;
+
+// Envio de arquivo (ex.: foto) com o corpo cru, sem JSON. Mesmo proxy e mesma validação.
+export async function apiUpload<T extends z.ZodType>(
+  path: string,
+  schema: T,
+  file: Blob,
+): Promise<ApiResult<z.infer<T>>> {
+  try {
+    const res = await fetch(`/api${path}`, {
+      method: 'POST',
+      body: file,
+      headers: {
+        'content-type': file.type || 'application/octet-stream',
+        accept: 'application/json',
+      },
+      credentials: 'same-origin',
+    });
+    return await parseResponse(res, schema);
+  } catch {
+    return networkError();
+  }
+}
