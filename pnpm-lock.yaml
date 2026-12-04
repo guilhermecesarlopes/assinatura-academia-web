@@ -19,7 +19,7 @@ importers:
     dependencies:
       '@assinatura-academia/contracts':
         specifier: github:guilhermecesarlopes/assinatura-academia-api#path:/packages/contracts
-        version: https://codeload.github.com/guilhermecesarlopes/assinatura-academia-api/tar.gz/ac17392ccab4126228f5187d07e631c2c4a655bb#path:/packages/contracts
+        version: https://codeload.github.com/guilhermecesarlopes/assinatura-academia-api/tar.gz/003ff9bb82c4871dba63480d9ee7b113e73e8a6d#path:/packages/contracts
       '@opennextjs/cloudflare':
         specifier: ^1.20.19
         version: 1.20.19(next@16.4.6(@types/node@22.20.5)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(wrangler@4.149.0(@types/node@22.20.5))
@@ -82,8 +82,8 @@ packages:
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
 
-  '@assinatura-academia/contracts@https://codeload.github.com/guilhermecesarlopes/assinatura-academia-api/tar.gz/ac17392ccab4126228f5187d07e631c2c4a655bb#path:/packages/contracts':
-    resolution: {path: /packages/contracts, tarball: https://codeload.github.com/guilhermecesarlopes/assinatura-academia-api/tar.gz/ac17392ccab4126228f5187d07e631c2c4a655bb}
+  '@assinatura-academia/contracts@https://codeload.github.com/guilhermecesarlopes/assinatura-academia-api/tar.gz/003ff9bb82c4871dba63480d9ee7b113e73e8a6d#path:/packages/contracts':
+    resolution: {path: /packages/contracts, tarball: https://codeload.github.com/guilhermecesarlopes/assinatura-academia-api/tar.gz/003ff9bb82c4871dba63480d9ee7b113e73e8a6d}
     version: 0.0.0
 
   '@ast-grep/napi-darwin-arm64@0.45.3':
@@ -2497,7 +2497,7 @@ snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
 
-  '@assinatura-academia/contracts@https://codeload.github.com/guilhermecesarlopes/assinatura-academia-api/tar.gz/ac17392ccab4126228f5187d07e631c2c4a655bb#path:/packages/contracts':
+  '@assinatura-academia/contracts@https://codeload.github.com/guilhermecesarlopes/assinatura-academia-api/tar.gz/003ff9bb82c4871dba63480d9ee7b113e73e8a6d#path:/packages/contracts':
     dependencies:
       zod: 4.6.7
 
