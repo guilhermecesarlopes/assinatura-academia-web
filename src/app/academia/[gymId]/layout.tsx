@@ -17,7 +17,7 @@ export default async function GymLayout({
   const leader = gym.role !== 'receptionist';
   const nav: NavItem[] = [
     { href: base, label: 'Início', exact: true },
-    { href: `${base}/recepcao`, label: 'Recepção', soon: true },
+    { href: `${base}/recepcao`, label: 'Recepção' },
     ...(leader
       ? [
           { href: `${base}/capacidade`, label: 'Capacidade', soon: true },
