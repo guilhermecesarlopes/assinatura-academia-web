@@ -20,7 +20,10 @@ Next.js (App Router), TypeScript strict. A API fica em assinatura-academia-api; 
 
 - Rotas em src/app/; componentes reutilizáveis em src/components/.
 - Server Components por padrão; `'use client'` só quando houver estado/evento no navegador.
-- Chamadas à API só via src/lib/api.ts.
+- Chamadas à API só via src/lib/api/: `apiServer` (Server Components, repassa o cookie) e `apiClient`
+  (navegador, pelo proxy `/api/*` do next.config). Resposta sempre validada pelo schema do contrato.
+- Sessão e papel só via src/lib/session.ts (`requireAdmin`, `requireGym`): o papel vem de `/me`.
+- UI: Tailwind; componentes base em src/components/ui/.
 - Import interno com `@/` (ex.: `@/lib/api`).
 
 ## Fluxo
