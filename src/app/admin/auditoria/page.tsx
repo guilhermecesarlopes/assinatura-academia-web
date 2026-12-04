@@ -14,6 +14,7 @@ export const metadata: Metadata = { title: 'Auditoria' };
 // Rótulos das ações gravadas pela API. Ação desconhecida aparece com o código mesmo.
 const ACTION_LABEL: Record<string, string> = {
   'gym.registered': 'Academia cadastrada',
+  'gym.profile_updated': 'Perfil da academia alterado',
   'gym.approve': 'Academia aprovada',
   'gym.reject': 'Cadastro recusado',
   'gym.suspend': 'Academia suspensa',

@@ -17,6 +17,12 @@ const SECTIONS = [
     leaderOnly: false,
   },
   {
+    path: 'perfil',
+    title: 'Perfil',
+    text: 'Nome, telefone, modalidades e raio do check-in que o atleta vê no app.',
+    leaderOnly: true,
+  },
+  {
     path: 'capacidade',
     title: 'Capacidade',
     text: 'Quantas pessoas da plataforma você recebe por hora, por dia da semana.',
